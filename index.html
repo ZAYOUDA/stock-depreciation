@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#185FA5">
+<title>Stock & Dépréciation</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/tabler-icons.min.css">
+<style>
+  :root {
+    --blue:#185FA5; --blue-l:#E6F1FB;
+    --green:#3B6D11; --green-l:#EAF3DE;
+    --red:#A32D2D; --red-l:#FCEBEB;
+    --orange:#854F0B; --orange-l:#FAEEDA;
+    --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
+    --gray-400:#9ca3af; --gray-600:#6b7280; --gray-900:#111827;
+    --r:12px; --r-sm:8px;
+    --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);font-size:15px}
+
+  /* ── DESKTOP layout ── */
+  @media(min-width:768px){
+    body{overflow:auto}
+    .app-header{position:sticky;top:0}
+    .desktop-wrap{max-width:1100px;margin:0 auto;padding:1.5rem}
+    .bottom-nav{display:none}
+    .screen{display:none;position:static;overflow:visible;padding:0}
+    .screen.active{display:block}
+    .desktop-tabs{display:flex;gap:6px;margin-bottom:1.25rem}
+    .dtab{padding:7px 18px;font-size:14px;border-radius:var(--r-sm);cursor:pointer;
+      border:1px solid var(--gray-200);background:white;color:var(--gray-600);font-family:var(--font)}
+    .dtab.active{background:var(--blue-l);color:var(--blue);border-color:#bfdbfe}
+    .summary-grid{grid-template-columns:repeat(4,1fr)}
+    .article-grid{grid-template-columns:repeat(4,1fr)}
+    .palier-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .cfg-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  }
+  /* ── MOBILE layout ── */
+  @media(max-width:767px){
+    html,body{height:100%;overflow:hidden}
+    .desktop-wrap{padding:12px 12px 20px}
+    .desktop-tabs{display:none}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:white;
+      border-top:1px solid var(--gray-200);display:grid;grid-template-columns:repeat(3,1fr);z-index:100}
+    .screen{position:fixed;top:56px;bottom:64px;left:0;right:0;
+      overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding:12px 12px 20px}
+    .screen.active{display:block}
+    .summary-grid{grid-template-columns:1fr 1fr}
+    .article-grid{grid-template-columns:1fr 1fr}
+    .palier-row-3{display:flex;flex-direction:column;gap:10px}
+    .cfg-2col{display:flex;flex-direction:column;gap:14px}
+  }
+
+  /* ── HEADER ── */
+  .app-header{background:white;border-bottom:1px solid var(--gray-200);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 16px;height:56px;z-index:100}
+  .app-header h1{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .save-pill{font-size:11px;padding:4px 10px;border-radius:20px;
+    display:flex;align-items:center;gap:4px;background:var(--gray-100);color:var(--gray-600);transition:all .2s}
+  .save-pill.saving{background:var(--blue-l);color:var(--blue)}
+  .save-pill.saved{background:var(--green-l);color:var(--green)}
+
+  /* ── BOTTOM NAV ── */
+  .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;border:none;background:none;color:var(--gray-400);font-size:11px;
+    font-weight:500;cursor:pointer;padding:6px 0}
+  .nav-btn i{font-size:22px}
+  .nav-btn.active{color:var(--blue)}
+
+  /* ── SUMMARY ── */
+  .summary-grid{display:grid;gap:10px;margin-bottom:14px}
+  .summary-card{background:white;border-radius:var(--r-sm);padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .summary-label{font-size:11px;color:var(--gray-600);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+  .summary-value{font-size:20px;font-weight:600}
+
+  /* ── ARTICLE CARD ── */
+  .article-card{background:white;border-radius:var(--r);margin-bottom:10px;padding:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid var(--gray-200)}
+  .article-card.ok{border-left-color:#639922}
+  .article-card.p1{border-left-color:#EF9F27}
+  .article-card.p2{border-left-color:#D85A30}
+  .article-card.p3{border-left-color:var(--red)}
+  .article-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .article-name{font-size:15px;font-weight:600;flex:1;margin-right:8px}
+  .article-status{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .st-ok{background:var(--green-l);color:var(--green)}
+  .st-p1{background:var(--orange-l);color:var(--orange)}
+  .st-p2{background:#FDDDD4;color:#7A2D12}
+  .st-p3{background:var(--red-l);color:var(--red)}
+  .article-grid{display:grid;gap:8px;margin-bottom:10px}
+  .article-kv{display:flex;flex-direction:column;gap:2px}
+  .kv-label{font-size:11px;color:var(--gray-600)}
+  .kv-value{font-size:13px;font-weight:500}
+  .kv-value.blue{color:var(--blue)}
+  .kv-value.gain{color:var(--green)}
+  .kv-value.loss{color:var(--red)}
+  .kv-value.warn{color:var(--orange)}
+  .article-footer{display:flex;justify-content:space-between;align-items:center;
+    padding-top:10px;border-top:1px solid var(--gray-100)}
+  .marge-edit-row{display:flex;align-items:center;gap:6px}
+  .marge-edit-row label{font-size:11px;color:var(--gray-600);white-space:nowrap}
+  .marge-inline{width:58px;padding:5px 8px;border:1.5px solid var(--gray-200);border-radius:8px;
+    font-size:13px;text-align:center;font-family:var(--font);outline:none;font-weight:500;background:var(--gray-50)}
+  .marge-inline:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+  .marge-inline.custom{border-color:var(--green);background:var(--green-l);color:var(--green)}
+  .marge-inline.error{border-color:var(--red);background:var(--red-l)}
+  .del-btn2{width:36px;height:36px;border-radius:10px;border:none;background:var(--gray-100);
+    color:var(--gray-600);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}
+  .del-btn2:hover{background:var(--red-l);color:var(--red)}
+
+  /* ── FORM ── */
+  .form-card,.cfg-card{background:white;border-radius:var(--r);padding:16px;
+    margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+  .form-group{margin-bottom:12px}
+  .form-label{font-size:12px;font-weight:500;color:var(--gray-600);display:block;margin-bottom:5px}
+  .form-input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);
+    font-size:16px;font-family:var(--font);background:white;outline:none;-webkit-appearance:none}
+  .form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-primary{width:100%;padding:13px;background:var(--blue);color:white;border:none;
+    border-radius:var(--r-sm);font-size:15px;font-weight:600;font-family:var(--font);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+  .btn-primary:hover{background:#144d87}
+  .btn-primary:active{transform:scale(.98)}
+  .err-msg{font-size:13px;color:var(--red);margin-top:8px;display:none;
+    padding:8px 12px;background:var(--red-l);border-radius:8px}
+  .tag-pill{display:inline-flex;align-items:center;font-size:10px;font-weight:600;
+    padding:2px 7px;border-radius:20px}
+  .tp-eur{background:var(--blue-l);color:var(--blue)}
+  .tp-tnd{background:var(--green-l);color:var(--green)}
+
+  /* ── CONFIG ── */
+  .cfg-group{margin-bottom:16px}
+  .cfg-label{font-size:12px;font-weight:500;color:var(--gray-600);margin-bottom:6px;display:block}
+  .cfg-input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);
+    font-size:16px;font-family:var(--font);background:white;outline:none;-webkit-appearance:none}
+  .cfg-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+  .range-wrap{display:flex;align-items:center;gap:10px;padding:6px 0}
+  .range-wrap input[type=range]{flex:1;height:6px;accent-color:var(--blue);cursor:pointer}
+  .range-val{font-size:15px;font-weight:700;color:var(--blue);min-width:40px;text-align:right}
+  .palier-item{border-radius:var(--r-sm);padding:12px;margin-bottom:0}
+  .pi-1{background:#FFFBF0;border:1px solid #F5D98A}
+  .pi-2{background:#FFF5F0;border:1px solid #F5B49A}
+  .pi-3{background:var(--red-l);border:1px solid #F5AAAA}
+  .pi-title{font-size:13px;font-weight:600;margin-bottom:10px}
+  .pi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-danger{width:100%;padding:13px;background:white;color:var(--red);
+    border:1.5px solid #FCA5A5;border-radius:var(--r-sm);font-size:15px;font-weight:600;
+    font-family:var(--font);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn-danger:hover{background:var(--red-l)}
+  .apply-all-btn{display:flex;align-items:center;gap:6px;font-size:13px;padding:10px 14px;
+    border-radius:var(--r-sm);background:var(--blue-l);color:var(--blue);border:1px solid #BFDBFE;
+    font-family:var(--font);cursor:pointer;font-weight:500;width:100%;justify-content:center;margin-bottom:12px}
+  .apply-all-btn:hover{background:#d0e8fa}
+  .hint-bar{background:var(--blue-l);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:12px;
+    font-size:12px;color:var(--blue);display:flex;align-items:flex-start;gap:8px}
+  .hint-bar i{font-size:16px;flex-shrink:0;margin-top:1px}
+  .empty-state{text-align:center;padding:48px 24px;color:var(--gray-400)}
+  .empty-state i{font-size:48px;margin-bottom:12px;display:block}
+  .empty-state p{font-size:14px}
+  .strikethrough{text-decoration:line-through;color:var(--gray-400);font-size:11px}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1><i class="ti ti-box" style="color:var(--blue);font-size:22px;"></i> Stock &amp; Dépréciation</h1>
+  <div class="save-pill" id="savePill">
+    <i class="ti ti-device-floppy" style="font-size:13px;"></i>
+    <span id="saveText">Prêt</span>
+  </div>
+</header>
+
+<div class="desktop-wrap">
+  <!-- Desktop tabs -->
+  <div class="desktop-tabs">
+    <button class="dtab active" id="dtab-stock" onclick="switchScreen('stock')">
+      <i class="ti ti-box" style="font-size:13px;vertical-align:-1px;margin-right:4px;"></i>Stock
+    </button>
+    <button class="dtab" id="dtab-add" onclick="switchScreen('add')">
+      <i class="ti ti-circle-plus" style="font-size:13px;vertical-align:-1px;margin-right:4px;"></i>Ajouter
+    </button>
+    <button class="dtab" id="dtab-config" onclick="switchScreen('config')">
+      <i class="ti ti-settings" style="font-size:13px;vertical-align:-1px;margin-right:4px;"></i>Configuration
+    </button>
+  </div>
+
+  <!-- SCREEN STOCK -->
+  <div class="screen active" id="screen-stock">
+    <div id="summary-section" style="display:none;">
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">Total investi <span class="tag-pill tp-eur">€</span></div>
+          <div class="summary-value" id="s-eur">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Prix affiché <span class="tag-pill tp-tnd">DT</span></div>
+          <div class="summary-value blue" id="s-actuel">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Prix initial <span class="tag-pill tp-tnd">DT</span></div>
+          <div class="summary-value" id="s-initial">—</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Dépréciés</div>
+          <div class="summary-value" id="s-dep">—</div>
+        </div>
+      </div>
+    </div>
+    <div id="articles-list"></div>
+  </div>
+
+  <!-- SCREEN AJOUT -->
+  <div class="screen" id="screen-add">
+    <div class="hint-bar">
+      <i class="ti ti-info-circle"></i>
+      <span>Marge par défaut : <strong id="margeHint">40%</strong> · Modifiable article par article dans la liste.</span>
+    </div>
+    <div class="form-card">
+      <p class="card-title"><i class="ti ti-plus" style="color:var(--blue);"></i> Nouvel article</p>
+      <div class="form-group">
+        <label class="form-label">Nom de l'article</label>
+        <input class="form-input" type="text" id="inNom" placeholder="ex: Veste en cuir" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Prix achat <span class="tag-pill tp-eur">€</span></label>
+          <input class="form-input" type="number" id="inAchat" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marge % <span id="margeBadge" style="font-size:11px;color:var(--blue);">(déf. 40%)</span></label>
+          <input class="form-input" type="number" id="inMarge" min="1" max="80" step="1" placeholder="40" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Commission (%)</label>
+          <input class="form-input" type="number" id="inComm" min="1" max="99" step="1" placeholder="25" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date de mise en vente</label>
+          <input class="form-input" type="date" id="inDate">
+        </div>
+      </div>
+      <p class="err-msg" id="errMsg"></p>
+      <button class="btn-primary" id="btnAdd">
+        <i class="ti ti-plus" style="font-size:18px;"></i> Ajouter l'article
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN CONFIG -->
+  <div class="screen" id="screen-config">
+    <div class="cfg-card">
+      <p class="card-title"><i class="ti ti-currency-euro" style="color:var(--blue);"></i> Taux de change EUR → DT</p>
+      <div class="cfg-group">
+        <label class="cfg-label">1 € =</label>
+        <input class="cfg-input" type="number" id="cfgTaux" step="0.0001" min="1" value="3.3937" inputmode="decimal">
+        <p style="font-size:11px;color:var(--gray-400);margin-top:5px;">Source : Banque Centrale de Tunisie — à mettre à jour manuellement</p>
+      </div>
+    </div>
+    <div class="cfg-card">
+      <p class="card-title"><i class="ti ti-percentage" style="color:var(--blue);"></i> Paramètres de vente</p>
+      <div class="cfg-2col">
+        <div class="cfg-group">
+          <label class="cfg-label">Marge nette cible par défaut</label>
+          <div class="range-wrap">
+            <span style="font-size:11px;color:var(--gray-400);">10%</span>
+            <input type="range" id="cfgMarge" min="10" max="60" step="1" value="40">
+            <span style="font-size:11px;color:var(--gray-400);">60%</span>
+            <span class="range-val" id="cfgMargeVal">40%</span>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <label class="cfg-label">Commission revendeur par défaut</label>
+          <div class="range-wrap">
+            <span style="font-size:11px;color:var(--gray-400);">20%</span>
+            <input type="range" id="cfgComm" min="20" max="30" step="1" value="25">
+            <span style="font-size:11px;color:var(--gray-400);">30%</span>
+            <span class="range-val" id="cfgCommVal">25%</span>
+          </div>
+        </div>
+      </div>
+      <button class="apply-all-btn" onclick="applyMargeToAll()">
+        <i class="ti ti-refresh" style="font-size:16px;"></i> Appliquer marge défaut à tous les articles
+      </button>
+    </div>
+    <div class="cfg-card">
+      <p class="card-title"><i class="ti ti-clock" style="color:var(--orange);"></i> Paliers de dépréciation</p>
+      <p style="font-size:12px;color:var(--gray-600);margin-bottom:14px;">Prix réduit automatiquement si l'article n'est pas vendu.</p>
+      <div class="palier-row-3">
+        <div class="palier-item pi-1">
+          <p class="pi-title" style="color:#854F0B;">⚠️ Palier 1 — Attention</p>
+          <div class="pi-row">
+            <div><label class="cfg-label">Après (jours)</label><input class="cfg-input" type="number" id="p1j" min="1" value="30" inputmode="numeric"></div>
+            <div><label class="cfg-label">Réduction (%)</label><input class="cfg-input" type="number" id="p1r" min="1" max="80" value="10" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div class="palier-item pi-2">
+          <p class="pi-title" style="color:#7A2D12;">🔴 Palier 2 — Urgent</p>
+          <div class="pi-row">
+            <div><label class="cfg-label">Après (jours)</label><input class="cfg-input" type="number" id="p2j" min="1" value="60" inputmode="numeric"></div>
+            <div><label class="cfg-label">Réduction (%)</label><input class="cfg-input" type="number" id="p2r" min="1" max="80" value="20" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div class="palier-item pi-3">
+          <p class="pi-title" style="color:var(--red);">🚨 Palier 3 — Critique</p>
+          <div class="pi-row">
+            <div><label class="cfg-label">Après (jours)</label><input class="cfg-input" type="number" id="p3j" min="1" value="90" inputmode="numeric"></div>
+            <div><label class="cfg-label">Réduction (%)</label><input class="cfg-input" type="number" id="p3r" min="1" max="80" value="35" inputmode="numeric"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cfg-card" style="border:1.5px solid #FCA5A5;">
+      <p class="card-title" style="color:var(--red);">Zone de danger</p>
+      <p style="font-size:12px;color:var(--gray-600);margin-bottom:12px;">Efface tous les articles et remet la configuration par défaut.</p>
+      <button class="btn-danger" onclick="resetAll()">
+        <i class="ti ti-trash" style="font-size:18px;"></i> Tout réinitialiser
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV (mobile only) -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-stock" onclick="switchScreen('stock')">
+    <i class="ti ti-box"></i>Stock
+  </button>
+  <button class="nav-btn" id="nav-add" onclick="switchScreen('add')">
+    <i class="ti ti-circle-plus"></i>Ajouter
+  </button>
+  <button class="nav-btn" id="nav-config" onclick="switchScreen('config')">
+    <i class="ti ti-settings"></i>Config
+  </button>
+</nav>
+
+<script>
+let articles=[], nextId=1, saveTimer=null;
+const KEYS={a:'stock-dep-v3-articles',c:'stock-dep-v3-config'};
+
+function switchScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+n).classList.add('active');
+  const nb=document.getElementById('nav-'+n); if(nb) nb.classList.add('active');
+  const db=document.getElementById('dtab-'+n); if(db) db.classList.add('active');
+  if(n==='stock') render();
+}
+
+function setSave(s){
+  const p=document.getElementById('savePill'), t=document.getElementById('saveText');
+  p.className='save-pill '+s;
+  if(s==='saving') t.textContent='Sauvegarde…';
+  else if(s==='saved'){t.textContent='Sauvegardé ✓';setTimeout(()=>setSave(''),2500);}
+  else t.textContent='Prêt';
+}
+function saveData(){
+  setSave('saving');
+  try{localStorage.setItem(KEYS.a,JSON.stringify(articles));localStorage.setItem(KEYS.c,JSON.stringify(getCfg()));setSave('saved');}
+  catch(e){setSave('');}
+}
+function sched(){clearTimeout(saveTimer);saveTimer=setTimeout(saveData,700);}
+
+function loadData(){
+  try{const d=localStorage.getItem(KEYS.a);if(d){articles=JSON.parse(d);nextId=articles.length?Math.max(...articles.map(a=>a.id))+1:1;}}catch(e){}
+  try{const d=localStorage.getItem(KEYS.c);if(d)applyCfg(JSON.parse(d));}catch(e){}
+  render();
+}
+
+function resetAll(){
+  if(!confirm('Supprimer tous les articles et réinitialiser ?')) return;
+  articles=[];nextId=1;
+  localStorage.removeItem(KEYS.a);localStorage.removeItem(KEYS.c);
+  applyCfg({taux:3.3937,comm:25,marge:40,p1j:30,p1r:10,p2j:60,p2r:20,p3j:90,p3r:35});
+  setSave('saved');render();
+}
+
+function getCfg(){
+  return{
+    taux:parseFloat(document.getElementById('cfgTaux').value)||3.3937,
+    comm:parseInt(document.getElementById('cfgComm').value)||25,
+    marge:parseInt(document.getElementById('cfgMarge').value)||40,
+    p1j:parseInt(document.getElementById('p1j').value)||30, p1r:parseFloat(document.getElementById('p1r').value)||10,
+    p2j:parseInt(document.getElementById('p2j').value)||60, p2r:parseFloat(document.getElementById('p2r').value)||20,
+    p3j:parseInt(document.getElementById('p3j').value)||90, p3r:parseFloat(document.getElementById('p3r').value)||35,
+  };
+}
+function applyCfg(c){
+  document.getElementById('cfgTaux').value=c.taux;
+  document.getElementById('cfgComm').value=c.comm; document.getElementById('cfgCommVal').textContent=c.comm+'%';
+  document.getElementById('cfgMarge').value=c.marge; document.getElementById('cfgMargeVal').textContent=c.marge+'%';
+  ['p1j','p1r','p2j','p2r','p3j','p3r'].forEach(k=>{if(c[k]!==undefined)document.getElementById(k).value=c[k];});
+}
+['cfgComm','cfgMarge'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    document.getElementById(id+'Val').textContent=document.getElementById(id).value+'%';sched();
+  });
+});
+['cfgTaux','p1j','p1r','p2j','p2r','p3j','p3r'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',sched);
+});
+
+function calcPrix(tnd,comm,marge){const d=1-comm/100-marge/100;return d>0?tnd/d:null;}
+function getDays(ds){return Math.max(0,Math.floor((new Date()-new Date(ds))/86400000));}
+function getDep(days,c){
+  if(days>=c.p3j) return{pct:c.p3r,label:'🚨 Critique',cls:'p3',stCls:'st-p3'};
+  if(days>=c.p2j) return{pct:c.p2r,label:'🔴 Urgent',cls:'p2',stCls:'st-p2'};
+  if(days>=c.p1j) return{pct:c.p1r,label:'⚠️ Attention',cls:'p1',stCls:'st-p1'};
+  return{pct:0,label:'✅ Normal',cls:'ok',stCls:'st-ok'};
+}
+
+function updateMarge(id,val){
+  const v=parseFloat(val), art=articles.find(a=>a.id===id), inp=document.getElementById('mi-'+id);
+  if(!art||!inp) return;
+  inp.classList.remove('custom','error');
+  if(isNaN(v)||v<1||v>80){inp.classList.add('error');return;}
+  const cfg=getCfg();
+  if((v+art.comm)>=100){inp.classList.add('error');return;}
+  if(v!==cfg.marge) inp.classList.add('custom');
+  art.marge=v;
+  const card=document.getElementById('card-'+id); if(!card) return;
+  const achatTnd=art.achatEur*cfg.taux, pi=calcPrix(achatTnd,art.comm,v); if(!pi) return;
+  const dep=getDep(getDays(art.date),cfg), pa=pi*(1-dep.pct/100);
+  const benef=pa-pa*art.comm/100-achatTnd, ma=benef/pa*100;
+  const mCls=ma>=v*.8?'gain':(ma>=0?'warn':'loss');
+  card.querySelector('.kv-pi').innerHTML=dep.pct>0?`<span class="strikethrough">${pi.toFixed(2)} DT</span>`:pi.toFixed(2)+' DT';
+  card.querySelector('.kv-pa').textContent=pa.toFixed(2)+' DT';
+  const cm=card.querySelector('.kv-ma'); cm.textContent=ma.toFixed(1)+'%'; cm.className='kv-value kv-ma '+mCls;
+  renderSummary(cfg); sched();
+}
+
+function applyMargeToAll(){const cfg=getCfg();articles.forEach(a=>a.marge=cfg.marge);render();sched();}
+
+function deleteArticle(id){
+  if(!confirm('Supprimer cet article ?')) return;
+  articles=articles.filter(a=>a.id!==id);render();sched();
+}
+
+document.getElementById('inDate').value=new Date().toISOString().split('T')[0];
+document.getElementById('btnAdd').addEventListener('click',()=>{
+  const cfg=getCfg();
+  const nom=document.getElementById('inNom').value.trim();
+  const achatEur=parseFloat(document.getElementById('inAchat').value);
+  const mr=document.getElementById('inMarge').value, marge=mr!==''?parseFloat(mr):cfg.marge;
+  const cr=document.getElementById('inComm').value, comm=cr!==''?parseFloat(cr):cfg.comm;
+  const dateVal=document.getElementById('inDate').value;
+  const show=msg=>{const e=document.getElementById('errMsg');e.textContent=msg;e.style.display='block';setTimeout(()=>e.style.display='none',3500);};
+  if(!nom) return show("Veuillez entrer le nom de l'article.");
+  if(isNaN(achatEur)||achatEur<=0) return show("Prix d'achat invalide.");
+  if(isNaN(marge)||marge<1||marge>80) return show("Marge invalide (1–80%).");
+  if(isNaN(comm)||comm<1||comm>=100) return show("Commission invalide.");
+  if((marge+comm)>=100) return show("Marge + Commission ≥ 100%.");
+  if(!dateVal) return show("Veuillez sélectionner une date.");
+  articles.push({id:nextId++,nom,achatEur,comm,marge,date:dateVal});
+  document.getElementById('inNom').value=''; document.getElementById('inAchat').value='';
+  document.getElementById('inMarge').value=''; document.getElementById('inComm').value='';
+  document.getElementById('inDate').value=new Date().toISOString().split('T')[0];
+  render();sched();switchScreen('stock');
+});
+
+function renderSummary(cfg){
+  const el=document.getElementById('summary-section');
+  if(!articles.length){el.style.display='none';return;}
+  el.style.display='block';
+  let te=0,ti=0,ta=0,dc=0;
+  articles.forEach(a=>{
+    const pi=calcPrix(a.achatEur*cfg.taux,a.comm,a.marge); if(!pi) return;
+    const dep=getDep(getDays(a.date),cfg), pa=pi*(1-dep.pct/100);
+    te+=a.achatEur;ti+=pi;ta+=pa;if(dep.pct>0)dc++;
+  });
+  document.getElementById('s-eur').textContent=te.toFixed(2)+' €';
+  document.getElementById('s-initial').textContent=ti.toFixed(2)+' DT';
+  const ae=document.getElementById('s-actuel'); ae.textContent=ta.toFixed(2)+' DT';
+  ae.className='summary-value '+(ta<ti?'warn':'blue');
+  document.getElementById('s-dep').textContent=dc+' / '+articles.length;
+  document.getElementById('s-dep').className='summary-value '+(dc>0?'warn':'gain');
+}
+
+function render(){
+  const cfg=getCfg();
+  document.getElementById('margeHint').textContent=cfg.marge+'%';
+  document.getElementById('margeBadge').textContent='(déf. '+cfg.marge+'%)';
+  const list=document.getElementById('articles-list');
+  if(!articles.length){
+    document.getElementById('summary-section').style.display='none';
+    list.innerHTML=`<div class="empty-state"><i class="ti ti-package"></i><p>Aucun article<br>Appuyez sur <strong>Ajouter</strong> pour commencer</p></div>`;
+    return;
+  }
+  list.innerHTML=articles.map(a=>{
+    const achatTnd=a.achatEur*cfg.taux, pi=calcPrix(achatTnd,a.comm,a.marge);
+    if(!pi) return `<div class="article-card p3" id="card-${a.id}"><p style="color:var(--red);font-size:13px;">⚠️ ${a.nom} — marge+comm ≥ 100%</p><button class="del-btn2" onclick="deleteArticle(${a.id})" style="margin-top:8px;"><i class="ti ti-trash"></i></button></div>`;
+    const days=getDays(a.date), dep=getDep(days,cfg), pa=pi*(1-dep.pct/100);
+    const benef=pa-pa*a.comm/100-achatTnd, ma=benef/pa*100;
+    const mCls=ma>=a.marge*.8?'gain':(ma>=0?'warn':'loss');
+    const isC=a.marge!==cfg.marge;
+    const piStr=dep.pct>0?`<span class="strikethrough">${pi.toFixed(2)} DT</span>`:pi.toFixed(2)+' DT';
+    return `<div class="article-card ${dep.cls}" id="card-${a.id}">
+      <div class="article-top">
+        <span class="article-name">${a.nom}</span>
+        <span class="article-status ${dep.stCls}">${dep.label}${dep.pct>0?' -'+dep.pct+'%':''}</span>
+      </div>
+      <div class="article-grid">
+        <div class="article-kv"><span class="kv-label">Prix achat</span><span class="kv-value">${a.achatEur.toFixed(2)} € / ${achatTnd.toFixed(2)} DT</span></div>
+        <div class="article-kv"><span class="kv-label">Prix affiché</span><span class="kv-value blue kv-pa">${pa.toFixed(2)} DT</span></div>
+        <div class="article-kv"><span class="kv-label">Prix initial</span><span class="kv-value kv-pi">${piStr}</span></div>
+        <div class="article-kv"><span class="kv-label">Marge nette</span><span class="kv-value ${mCls} kv-ma">${ma.toFixed(1)}%</span></div>
+      </div>
+      <div class="article-footer">
+        <div class="marge-edit-row">
+          <label>Marge :</label>
+          <input class="marge-inline${isC?' custom':''}" id="mi-${a.id}" type="number" min="1" max="80" value="${a.marge}" inputmode="numeric" oninput="updateMarge(${a.id},this.value)">
+          <span style="font-size:11px;color:var(--gray-400);">% · comm.${a.comm}% · ${days}j</span>
+        </div>
+        <button class="del-btn2" onclick="deleteArticle(${a.id})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+  renderSummary(cfg);
+}
+
+loadData();
+</script>
+</body>
+</html>
