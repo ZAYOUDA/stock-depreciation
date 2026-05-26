@@ -12,7 +12,6 @@
 :root{
   --blue:#185FA5;--blue-l:#E6F1FB;--green:#3B6D11;--green-l:#EAF3DE;
   --red:#A32D2D;--red-l:#FCEBEB;--orange:#854F0B;--orange-l:#FAEEDA;
-  --purple:#5B21B6;--purple-l:#EDE9FE;
   --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
   --gray-400:#9ca3af;--gray-600:#6b7280;--gray-900:#111827;
   --r:12px;--r-sm:8px;
@@ -28,33 +27,67 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
   .bottom-nav{display:none!important}
   .screen{display:none;position:static;overflow:visible;padding:0}
   .screen.active{display:block}
-  .dtabs{display:flex;gap:6px;margin-bottom:1.25rem}
+  .dtabs{display:flex;gap:6px;margin-bottom:1.25rem;
+    position:sticky;top:56px;z-index:90;background:var(--gray-100);
+    padding:10px 0 8px;}
   .dtab{padding:7px 18px;font-size:14px;border-radius:var(--r-sm);cursor:pointer;
     border:1px solid var(--gray-200);background:white;color:var(--gray-600);font-family:var(--font)}
   .dtab.active{background:var(--blue-l);color:var(--blue);border-color:#bfdbfe}
   .sg4{grid-template-columns:repeat(4,1fr)!important}
   .ag4{grid-template-columns:repeat(4,1fr)!important}
-  .cfg2{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
-  .fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .fr2{grid-template-columns:1fr 1fr!important}
+  .fr3{grid-template-columns:1fr 1fr 1fr!important}
 }
 @media(max-width:767px){
   html,body{height:100%;overflow:hidden}
-  .dw{padding:12px 12px 20px}
+  .dw{padding:10px 10px 16px}
   .dtabs{display:none!important}
-  .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:white;
-    border-top:1px solid var(--gray-200);display:grid!important;grid-template-columns:repeat(4,1fr);z-index:100}
-  .screen{position:fixed;top:56px;bottom:64px;left:0;right:0;
-    overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding:12px 12px 20px}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:white;
+    border-top:1px solid var(--gray-200);display:grid!important;grid-template-columns:repeat(3,1fr);z-index:100}
+  .screen{position:fixed;top:56px;bottom:60px;left:0;right:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding:10px 10px 16px}
   .screen.active{display:block}
-  .sg4{grid-template-columns:1fr 1fr!important}
-  .ag4{grid-template-columns:1fr 1fr!important}
-  .cfg2{flex-direction:column}
-  .fr2{grid-template-columns:1fr 1fr}
-  .fr3{grid-template-columns:1fr 1fr}
+  /* Summary grid: 2x2 compact */
+  .sg4{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .sc{padding:10px 12px!important}
+  .sc-label{font-size:10px!important}
+  .sc-val{font-size:18px!important}
+  /* Article cards: full width, layout colonne */
+  .ag4{grid-template-columns:1fr 1fr!important;gap:6px!important}
+  .kl{font-size:10px!important}
+  .kv2{font-size:13px!important}
+  .fr2{grid-template-columns:1fr 1fr!important}
+  .fr3{grid-template-columns:1fr 1fr!important}
+  /* Card article mobile */
+  .ac{padding:12px!important;margin-bottom:8px!important}
+  .ac-name{font-size:13px!important}
+  .ac-sub{font-size:10px!important}
+  .badge{font-size:10px!important;padding:3px 8px!important}
+  /* Footer actions mobile */
+  .ac-footer{flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
+  .ir{width:100%;justify-content:flex-start}
+  .ac-footer > div:last-child{width:100%;display:flex;justify-content:space-between;align-items:center}
+  /* Banner mobile */
+  .mb-banner{padding:10px 12px!important}
+  .mb-banner div:first-child+div div:first-child{font-size:13px!important}
+  .mb-banner div:first-child+div div:last-child{font-size:11px!important}
+  /* Inputs mobile */
+  .ii{width:65px!important;padding:5px 6px!important;font-size:13px!important}
+  .cs{font-size:11px!important;padding:4px 6px!important}
+  .il{font-size:10px!important}
+  .sold-toggle{font-size:11px!important;padding:5px 10px!important}
+  /* Filter bar */
+  .filter-bar{gap:5px!important}
+  .fb{font-size:11px!important;padding:4px 10px!important}
+  /* Vendu box */
+  .vendu-box{padding:8px 10px!important}
+  .vb-left{font-size:11px!important}
+  .vb-right{font-size:17px!important}
+  /* Nav btn */
+  .nav-btn{font-size:9px!important}
+  .nav-btn i{font-size:20px!important}
 }
 
-/* HEADER */
 .app-header{background:white;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;
   justify-content:space-between;padding:0 16px;height:56px;z-index:100}
 .app-header h1{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
@@ -63,13 +96,11 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .save-pill.saving{background:var(--blue-l);color:var(--blue)}
 .save-pill.saved{background:var(--green-l);color:var(--green)}
 
-/* BOTTOM NAV */
 .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:2px;border:none;background:none;color:var(--gray-400);font-size:10px;font-weight:500;cursor:pointer;padding:4px 0}
 .nav-btn i{font-size:22px}
 .nav-btn.active{color:var(--blue)}
 
-/* CARDS */
 .card{background:white;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card-title{font-size:15px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:6px}
 
@@ -93,14 +124,12 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .badge-stock{background:var(--blue-l);color:var(--blue)}
 .badge-vendu{background:var(--green-l);color:var(--green)}
-.badge-profit{background:var(--green-l);color:var(--green)}
-.badge-loss{background:var(--red-l);color:var(--red)}
-.badge-pending{background:var(--gray-100);color:var(--gray-600)}
 .ag{display:grid;gap:8px;margin-bottom:10px}
 .kv{display:flex;flex-direction:column;gap:2px}
 .kl{font-size:11px;color:var(--gray-600)}
 .kv2{font-size:13px;font-weight:500}
-.kv2.blue{color:var(--blue)} .kv2.green{color:var(--green)} .kv2.red{color:var(--red)} .kv2.orange{color:var(--orange)} .kv2.gray{color:var(--gray-400)}
+.kv2.blue{color:var(--blue)}.kv2.green{color:var(--green)}.kv2.red{color:var(--red)}
+.kv2.orange{color:var(--orange)}.kv2.gray{color:var(--gray-400)}
 .ac-footer{display:flex;align-items:center;justify-content:space-between;
   padding-top:10px;border-top:1px solid var(--gray-100);gap:8px;flex-wrap:wrap}
 .ir{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -110,13 +139,14 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .ii:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 2px rgba(24,95,165,.1)}
 .ii.ok{border-color:var(--green);background:var(--green-l);color:var(--green)}
 .ii.ko{border-color:var(--red);background:var(--red-l);color:var(--red)}
-.ii.custom{border-color:var(--green);background:var(--green-l);color:var(--green)}
 .cs{padding:5px 8px;border:1.5px solid var(--gray-200);border-radius:8px;
   font-size:12px;font-family:var(--font);outline:none;background:white;cursor:pointer}
 .cs:focus{border-color:var(--blue)}
-
-/* VENDU TOGGLE */
-.sold-toggle{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;
+.vendu-box{background:var(--green-l);border-radius:var(--r-sm);padding:10px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.vb-left{font-size:12px;color:var(--green);font-weight:500}
+.vb-right{font-size:20px;font-weight:700;color:var(--green)}
+.sold-toggle{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;
   border:1.5px solid var(--gray-200);background:white;cursor:pointer;font-size:12px;
   font-family:var(--font);font-weight:500;color:var(--gray-600);white-space:nowrap}
 .sold-toggle:hover{border-color:var(--green);color:var(--green)}
@@ -124,25 +154,54 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .sold-toggle.vendu:hover{background:var(--red-l);border-color:var(--red);color:var(--red)}
 .del-btn{width:34px;height:34px;border-radius:9px;border:none;background:var(--gray-100);
   color:var(--gray-600);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;flex-shrink:0}
-.del-btn:hover,.del-btn:active{background:var(--red-l);color:var(--red)}
+.del-btn:hover{background:var(--red-l);color:var(--red)}
 
-/* VENDU SECTION */
-.vendu-info{background:var(--green-l);border-radius:var(--r-sm);padding:10px 12px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.vendu-info-left{font-size:12px;color:var(--green);font-weight:500}
-.vendu-info-right{font-size:18px;font-weight:700;color:var(--green)}
-
-/* FORM */
+/* ═══ MANUAL FORM ═══ */
 .fg{margin-bottom:12px}
 .fl{font-size:12px;font-weight:500;color:var(--gray-600);display:block;margin-bottom:5px}
 .fi{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);
-  font-size:16px;font-family:var(--font);background:white;outline:none;-webkit-appearance:none}
+  font-size:16px;font-family:var(--font);background:white;outline:none;-webkit-appearance:none;transition:border-color .15s}
 .fi:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
-.fi.changed{border-color:var(--green);background:var(--green-l);color:var(--green);font-weight:600}
 .fr{display:grid;gap:10px}
+
+/* PRIX CALCULÉ CARD */
+.prix-calc-box{border:2px solid var(--blue);border-radius:var(--r-sm);padding:14px 16px;
+  background:var(--blue-l);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pcb-left{}
+.pcb-label{font-size:11px;color:var(--blue);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pcb-val{font-size:28px;font-weight:700;color:var(--blue)}
+.pcb-sub{font-size:11px;color:var(--blue);opacity:.75;margin-top:3px}
+.pcb-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pcb-invalid{font-size:14px;color:var(--gray-400);font-style:italic}
+
+/* PARAMETRE SLIDERS inline */
+.param-row{display:flex;align-items:center;gap:8px;background:var(--gray-50);
+  border-radius:var(--r-sm);padding:10px 12px;margin-bottom:8px;border:1px solid var(--gray-200)}
+.param-icon{font-size:16px;color:var(--gray-400);flex-shrink:0;width:20px;text-align:center}
+.param-label{font-size:12px;color:var(--gray-600);font-weight:500;min-width:120px}
+.param-slider{flex:1;height:5px;accent-color:var(--blue);cursor:pointer}
+.param-val{font-size:13px;font-weight:700;color:var(--blue);min-width:38px;text-align:right}
+.param-input-sm{width:60px;padding:4px 8px;border:1.5px solid var(--gray-200);border-radius:6px;
+  font-size:13px;text-align:center;font-family:var(--font);outline:none;font-weight:600}
+.param-input-sm:focus{border-color:var(--blue)}
+
+/* CONVERSION DISPLAY */
+.conv-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-l);color:var(--green);
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;margin-top:4px}
+
+/* PRICE EDIT */
+.prix-edit-wrap{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prix-edit-input{flex:1;padding:10px 14px;border:2px solid var(--blue);border-radius:var(--r-sm);
+  font-size:18px;font-weight:700;font-family:var(--font);color:var(--blue);background:white;outline:none;text-align:center}
+.prix-edit-input:focus{box-shadow:0 0 0 3px rgba(24,95,165,.15)}
+.prix-edit-input.modified{border-color:var(--orange);color:var(--orange)}
+.apply-suggested{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid var(--blue);
+  background:var(--blue-l);color:var(--blue);cursor:pointer;font-family:var(--font);white-space:nowrap}
+.apply-suggested:hover{background:#d0e8fa}
+
 .btn-p{width:100%;padding:13px;background:var(--blue);color:white;border:none;
   border-radius:var(--r-sm);font-size:15px;font-weight:600;font-family:var(--font);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
 .btn-p:hover{background:#144d87}
 .btn-s{width:100%;padding:12px;background:white;color:var(--blue);border:1.5px solid var(--blue);
   border-radius:var(--r-sm);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;
@@ -161,7 +220,7 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .hint{background:var(--blue-l);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:12px;
   font-size:12px;color:var(--blue);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
 
-/* TABS dans import */
+/* IMPORT TABS */
 .itabs{display:flex;gap:6px;margin-bottom:14px}
 .itab{flex:1;padding:9px;font-size:13px;border-radius:var(--r-sm);cursor:pointer;
   border:1px solid var(--gray-200);background:white;color:var(--gray-600);font-family:var(--font);
@@ -170,7 +229,7 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 .ipane{display:none}
 .ipane.active{display:block}
 
-/* Upload */
+/* UPLOAD */
 .upload-zone{border:2px dashed var(--gray-200);border-radius:var(--r);padding:28px 20px;
   text-align:center;cursor:pointer;background:white;margin-bottom:12px;position:relative;transition:all .2s}
 .upload-zone:hover{border-color:var(--blue);background:var(--blue-l)}
@@ -197,8 +256,8 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
   font-family:var(--font);width:100%;justify-content:center;margin-top:8px}
 .add-row:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
 
-/* Config */
-.cg{margin-bottom:16px}
+/* CONFIG */
+.cg{margin-bottom:14px}
 .cl{font-size:12px;font-weight:500;color:var(--gray-600);margin-bottom:6px;display:block}
 .ci{width:100%;padding:11px 14px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);
   font-size:16px;font-family:var(--font);background:white;outline:none;-webkit-appearance:none}
@@ -225,7 +284,33 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
   font-size:12px;color:#854F0B;margin-bottom:12px;line-height:1.6}
 .empty-state{text-align:center;padding:40px 24px;color:var(--gray-400)}
 .empty-state i{font-size:48px;margin-bottom:10px;display:block}
-.marge-hint{font-size:11px;color:var(--gray-400);margin-top:4px}
+.divider{border:none;border-top:1px solid var(--gray-200);margin:14px 0}
+.tag-type{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;margin-left:6px}
+.tag-manuel{background:#EDE9FE;color:#5B21B6}
+.tag-import{background:var(--orange-l);color:var(--orange)}
+
+.pv-display{cursor:pointer;display:flex;align-items:center;gap:5px}
+.pv-display:hover .pv-edit-icon{opacity:1}
+.pv-edit-icon{opacity:0;font-size:12px;color:var(--blue);transition:opacity .15s}
+.pv-input-wrap{display:flex;align-items:center;gap:5px}
+.pv-input{width:80px;padding:3px 7px;border:1.5px solid var(--blue);border-radius:6px;
+  font-size:13px;font-weight:600;font-family:var(--font);color:var(--blue);
+  background:var(--blue-l);outline:none;text-align:center}
+.pv-input:focus{box-shadow:0 0 0 2px rgba(24,95,165,.15)}
+.pv-confirm{background:var(--green);color:white;border:none;border-radius:5px;
+  width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px}
+.pv-cancel{background:var(--gray-100);color:var(--gray-600);border:none;border-radius:5px;
+  width:24px;height:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* Stock page — header fixe + liste scrollable */
+#screen-stock{display:flex;flex-direction:column;overflow:hidden!important;padding:0!important}
+.stock-fixed{flex-shrink:0;padding:12px 12px 0;background:var(--gray-100);z-index:10}
+.stock-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 20px}
+@media(min-width:768px){
+  #screen-stock{display:block!important;overflow:visible!important}
+  .stock-fixed{padding:0 0 8px;position:sticky;top:108px;z-index:50;background:var(--gray-100);}
+  .stock-scroll{overflow:visible;padding:0}
+}
 </style>
 </head>
 <body>
@@ -243,12 +328,13 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 
   <!-- ═══ STOCK ═══ -->
   <div class="screen active" id="screen-stock">
+    <div class="stock-fixed">
     <div id="sum-section" style="display:none;margin-bottom:12px;">
       <div class="mb-banner">
         <i class="ti ti-building-store" style="font-size:26px;flex-shrink:0;opacity:.9;"></i>
         <div>
           <div style="font-size:14px;font-weight:600;">Mothers Troc</div>
-          <div style="font-size:12px;opacity:.85;">Commission : <strong id="bannerComm">30%</strong> · Taux : <strong id="bannerTaux">3.3937</strong> DT/€</div>
+          <div style="font-size:12px;opacity:.85;">Commission défaut : <strong id="bannerComm">30%</strong> · Taux : <strong id="bannerTaux">3.3937</strong> DT/€</div>
         </div>
       </div>
       <div class="sg sg4" style="display:grid;gap:10px;">
@@ -264,60 +350,121 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
       <button class="fb" onclick="setFilter('vendu',this)">✅ Vendus</button>
       <button class="fb" onclick="setFilter('manque',this)">⏳ Achat manquant</button>
     </div>
+    </div><!-- /stock-fixed -->
+    <div class="stock-scroll">
     <div id="articles-list"></div>
+    </div><!-- /stock-scroll -->
   </div>
 
-  <!-- ═══ IMPORT / AJOUT ═══ -->
+  <!-- ═══ AJOUTER ═══ -->
   <div class="screen" id="screen-import">
     <div class="itabs">
-      <button class="itab active" id="itab-manual" onclick="switchITab('manual')"><i class="ti ti-pencil" style="font-size:16px;"></i>Saisir manuellement</button>
-      <button class="itab" id="itab-photo" onclick="switchITab('photo')"><i class="ti ti-photo-scan" style="font-size:16px;"></i>Importer par photo</button>
+      <button class="itab active" id="itab-manual" onclick="switchITab('manual')">
+        <i class="ti ti-calculator" style="font-size:16px;"></i>Calcul prix de vente
+      </button>
+      <button class="itab" id="itab-photo" onclick="switchITab('photo')">
+        <i class="ti ti-photo-scan" style="font-size:16px;"></i>Importer par photo
+      </button>
     </div>
 
-    <!-- MANUEL -->
+    <!-- ── MANUEL ── -->
     <div class="ipane active" id="ipane-manual">
-      <div class="hint"><i class="ti ti-info-circle" style="font-size:16px;"></i>
-        <span>Marge nette par défaut : <strong id="margeHint">40%</strong> · Commission par défaut : <strong id="commHint">30%</strong></span>
-      </div>
       <div class="card">
-        <p class="card-title"><i class="ti ti-plus" style="color:var(--blue);"></i> Nouvel article</p>
-        <div class="fg">
-          <label class="fl">Nom de l'article</label>
-          <input class="fi" type="text" id="mNom" placeholder="ex: Robe longue de plage" autocomplete="off">
-        </div>
+        <p class="card-title"><i class="ti ti-calculator" style="color:var(--blue);"></i> Calculateur de prix de vente</p>
+
+        <!-- Nom + Ref -->
         <div class="fr fr2" style="margin-bottom:12px;">
           <div class="fg" style="margin-bottom:0;">
-            <label class="fl">Prix de vente affiché <span class="tp tp-d">DT</span></label>
-            <input class="fi" type="number" id="mPrixVente" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+            <label class="fl">Nom de l'article <span style="color:var(--red);">*</span></label>
+            <input class="fi" type="text" id="mNom" placeholder="ex: Robe longue de plage" autocomplete="off">
           </div>
           <div class="fg" style="margin-bottom:0;">
-            <label class="fl">Référence article <span style="font-weight:400;color:var(--gray-400);">(optionnel)</span></label>
+            <label class="fl">Référence <span style="font-weight:400;color:var(--gray-400);">(optionnel)</span></label>
             <input class="fi" type="text" id="mRef" placeholder="ART-XXXX">
           </div>
         </div>
-        <div class="fr fr3" style="margin-bottom:12px;">
+
+        <hr class="divider">
+
+        <!-- Prix achat € + conversion DT -->
+        <div class="fr fr2" style="margin-bottom:12px;">
           <div class="fg" style="margin-bottom:0;">
-            <label class="fl">Prix achat <span class="tp tp-e">€</span> <span style="font-weight:400;color:var(--gray-400);">(optionnel)</span></label>
-            <input class="fi" type="number" id="mAchat" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+            <label class="fl">Prix d'achat <span class="tp tp-e">€</span> <span style="color:var(--red);">*</span></label>
+            <input class="fi" type="number" id="mAchat" min="0" step="0.01" placeholder="0.00" inputmode="decimal" oninput="calcPreview()">
           </div>
           <div class="fg" style="margin-bottom:0;">
-            <label class="fl">Commission vendeuse <span id="mCommLabel" style="font-size:11px;color:var(--blue);">(déf. 30%)</span></label>
-            <input class="fi" type="number" id="mComm" min="0" max="99" step="1" placeholder="30" inputmode="numeric">
-          </div>
-          <div class="fg" style="margin-bottom:0;">
-            <label class="fl">Date mise en vente</label>
-            <input class="fi" type="date" id="mDate">
+            <label class="fl">Équivalent en <span class="tp tp-d">DT</span></label>
+            <div style="display:flex;align-items:center;gap:8px;height:46px;background:var(--gray-50);
+              border:1.5px solid var(--gray-200);border-radius:var(--r-sm);padding:0 14px;">
+              <i class="ti ti-arrow-right" style="color:var(--gray-400);font-size:14px;flex-shrink:0;"></i>
+              <span id="mAchatDT" style="font-size:16px;font-weight:600;color:var(--green);">—</span>
+              <span style="font-size:12px;color:var(--gray-600);">DT</span>
+            </div>
           </div>
         </div>
+
+        <!-- Paramètres : commission + marge -->
+        <label class="fl" style="margin-bottom:8px;">Paramètres de calcul</label>
+
+        <div class="param-row">
+          <span class="param-icon"><i class="ti ti-percentage"></i></span>
+          <span class="param-label">Commission vendeuse</span>
+          <input type="range" class="param-slider" id="mCommSlider" min="0" max="50" step="1" value="30" oninput="syncParam('mComm',this.value);calcPreview()">
+          <input type="number" class="param-input-sm" id="mComm" min="0" max="99" value="30" oninput="syncParam('mCommSlider',this.value);calcPreview()">
+          <span style="font-size:12px;color:var(--gray-600);">%</span>
+        </div>
+
+        <div class="param-row">
+          <span class="param-icon"><i class="ti ti-trending-up"></i></span>
+          <span class="param-label">Marge nette souhaitée</span>
+          <input type="range" class="param-slider" id="mMargeSlider" min="5" max="70" step="1" value="30" oninput="syncParam('mMarge',this.value);calcPreview()">
+          <input type="number" class="param-input-sm" id="mMarge" min="1" max="80" value="30" oninput="syncParam('mMargeSlider',this.value);calcPreview()">
+          <span style="font-size:12px;color:var(--gray-600);">%</span>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Prix de vente calculé -->
+        <label class="fl" style="margin-bottom:8px;">Prix de vente suggéré</label>
+        <div class="prix-calc-box" id="prixCalcBox">
+          <div class="pcb-left">
+            <div class="pcb-label">Prix suggéré</div>
+            <div class="pcb-val" id="prixSuggere">—</div>
+            <div class="pcb-sub" id="prixCalcFormule">Saisir le prix d'achat</div>
+          </div>
+          <div class="pcb-right">
+            <div style="font-size:11px;color:var(--blue);text-align:right;" id="prixCalcDetail">—</div>
+          </div>
+        </div>
+
+        <!-- Prix final modifiable -->
+        <label class="fl">Prix de vente final <span style="font-size:11px;font-weight:400;color:var(--gray-400);">(tu peux ajuster)</span></label>
+        <div class="prix-edit-wrap">
+          <input class="prix-edit-input" type="number" id="mPrixVente" min="0" step="0.5" placeholder="0.00" inputmode="decimal" oninput="checkModified()">
+          <span style="font-size:15px;font-weight:600;color:var(--gray-600);">DT</span>
+          <button class="apply-suggested" id="btnApplySuggested" onclick="applySuggested()" style="display:none;">
+            <i class="ti ti-refresh" style="font-size:12px;vertical-align:-1px;"></i> Remettre suggéré
+          </button>
+        </div>
+        <div id="mPrixInfo" style="font-size:11px;color:var(--gray-600);margin-top:6px;"></div>
+
+        <hr class="divider">
+
+        <!-- Date -->
+        <div class="fg">
+          <label class="fl">Date de mise en vente</label>
+          <input class="fi" type="date" id="mDate">
+        </div>
+
         <p class="err" id="mErr"></p>
-        <button class="btn-p" id="btnManual" onclick="addManual()">
-          <i class="ti ti-plus" style="font-size:17px;"></i> Ajouter l'article
+        <button class="btn-p" onclick="addManual()">
+          <i class="ti ti-plus" style="font-size:17px;"></i> Ajouter au stock
         </button>
-        <p class="ok-msg" id="mOk">Article ajouté ✓</p>
+        <p class="ok-msg" id="mOk">✅ Article ajouté au stock !</p>
       </div>
     </div>
 
-    <!-- PHOTO -->
+    <!-- ── PHOTO ── -->
     <div class="ipane" id="ipane-photo">
       <div class="card" id="apiSection">
         <p class="card-title"><i class="ti ti-key" style="color:var(--orange);"></i> Clé API Anthropic</p>
@@ -370,36 +517,34 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
     <div class="card">
       <p class="card-title"><i class="ti ti-currency-euro" style="color:var(--blue);"></i> Taux de change EUR → DT</p>
       <div class="cg"><label class="cl">1 € =</label>
-        <input class="ci" type="number" id="cfgTaux" step="0.0001" min="1" value="3.3937" inputmode="decimal">
+        <input class="ci" type="number" id="cfgTaux" step="0.0001" min="1" value="3.3937" inputmode="decimal" oninput="calcPreview();sched()">
         <p style="font-size:11px;color:var(--gray-400);margin-top:5px;">Banque Centrale de Tunisie — à mettre à jour manuellement</p>
       </div>
     </div>
     <div class="card">
-      <p class="card-title"><i class="ti ti-percentage" style="color:var(--blue);"></i> Paramètres par défaut</p>
-      <div class="cfg2" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="cg" style="margin-bottom:0;">
-          <label class="cl">Commission vendeuse par défaut (%)</label>
-          <div class="rw"><span style="font-size:11px;color:var(--gray-400);">0%</span>
-            <input type="range" id="cfgComm" min="0" max="50" step="1" value="30">
-            <span style="font-size:11px;color:var(--gray-400);">50%</span>
-            <span class="rv" id="cfgCommVal">30%</span></div>
-        </div>
-        <div class="cg" style="margin-bottom:0;">
-          <label class="cl">Marge nette cible par défaut (%)</label>
-          <div class="rw"><span style="font-size:11px;color:var(--gray-400);">10%</span>
-            <input type="range" id="cfgMarge" min="10" max="60" step="1" value="40">
-            <span style="font-size:11px;color:var(--gray-400);">60%</span>
-            <span class="rv" id="cfgMargeVal">40%</span></div>
-        </div>
+      <p class="card-title"><i class="ti ti-percentage" style="color:var(--blue);"></i> Valeurs par défaut (formulaire manuel)</p>
+      <div class="cg">
+        <label class="cl">Commission vendeuse par défaut (%)</label>
+        <div class="rw"><span style="font-size:11px;color:var(--gray-400);">0%</span>
+          <input type="range" id="cfgComm" min="0" max="50" step="1" value="30" oninput="document.getElementById('cfgCommVal').textContent=this.value+'%';sched()">
+          <span style="font-size:11px;color:var(--gray-400);">50%</span>
+          <span class="rv" id="cfgCommVal">30%</span></div>
       </div>
-      <button class="btn-w" onclick="applyAll()"><i class="ti ti-refresh" style="font-size:15px;"></i> Appliquer commission défaut à tous</button>
+      <div class="cg">
+        <label class="cl">Marge nette par défaut (%)</label>
+        <div class="rw"><span style="font-size:11px;color:var(--gray-400);">5%</span>
+          <input type="range" id="cfgMarge" min="5" max="70" step="1" value="30" oninput="document.getElementById('cfgMargeVal').textContent=this.value+'%';sched()">
+          <span style="font-size:11px;color:var(--gray-400);">70%</span>
+          <span class="rv" id="cfgMargeVal">30%</span></div>
+      </div>
+      <button class="btn-w" onclick="applyAll()"><i class="ti ti-refresh" style="font-size:15px;"></i> Appliquer commission défaut à tous les articles</button>
     </div>
     <div class="card">
-      <p class="card-title"><i class="ti ti-clock" style="color:var(--orange);"></i> Alertes ancienneté (articles en stock)</p>
+      <p class="card-title"><i class="ti ti-clock" style="color:var(--orange);"></i> Alertes ancienneté</p>
       <div class="pr">
-        <div class="pi pi1"><p class="pi-t" style="color:#854F0B;">⚠️ Attention</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p1j" value="30" inputmode="numeric"></div>
-        <div class="pi pi2"><p class="pi-t" style="color:#7A2D12;">🔴 Urgent</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p2j" value="60" inputmode="numeric"></div>
-        <div class="pi pi3"><p class="pi-t" style="color:var(--red);">🚨 Critique</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p3j" value="90" inputmode="numeric"></div>
+        <div class="pi pi1"><p class="pi-t" style="color:#854F0B;">⚠️ Attention</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p1j" value="30" inputmode="numeric" oninput="sched()"></div>
+        <div class="pi pi2"><p class="pi-t" style="color:#7A2D12;">🔴 Urgent</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p2j" value="60" inputmode="numeric" oninput="sched()"></div>
+        <div class="pi pi3"><p class="pi-t" style="color:var(--red);">🚨 Critique</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p3j" value="90" inputmode="numeric" oninput="sched()"></div>
       </div>
     </div>
     <div class="card" style="border:1.5px solid #FCA5A5;">
@@ -417,7 +562,6 @@ body{font-family:var(--font);color:var(--gray-900);background:var(--gray-100);fo
 </nav>
 
 <script>
-// ── DATA ──
 const INIT=[
   {ref:'ART-004417',nom:'Robe longue de plage Luxe',prixVente:50},
   {ref:'ART-004416',nom:'Robe manngo rose claire',prixVente:50},
@@ -448,7 +592,8 @@ const INIT=[
 ];
 
 let arts=[], nid=1, saveT=null, curFilter='all';
-const KS={a:'mtv6-arts',c:'mtv6-cfg',k:'mtv6-key'};
+let suggestedPrice=null;
+const KS={a:'mtv7-arts',c:'mtv7-cfg',k:'mtv7-key'};
 
 // ── NAV ──
 function sw(n){
@@ -457,6 +602,7 @@ function sw(n){
   document.getElementById('screen-'+n).classList.add('active');
   ['nav-','dtab-'].forEach(p=>{const e=document.getElementById(p+n);if(e)e.classList.add('active');});
   if(n==='stock') render();
+  if(n==='import') initFormDefaults();
 }
 function switchITab(t){
   document.querySelectorAll('.itab').forEach(b=>b.classList.remove('active'));
@@ -473,12 +619,12 @@ function setSave(s){
   else if(s==='saved'){t.textContent='Sauvegardé ✓';setTimeout(()=>setSave(''),2500);}
   else t.textContent='Prêt';
 }
-function save(){
+function doSave(){
   setSave('saving');
   try{localStorage.setItem(KS.a,JSON.stringify(arts));localStorage.setItem(KS.c,JSON.stringify(getCfg()));setSave('saved');}
   catch(e){setSave('');}
 }
-function sched(){clearTimeout(saveT);saveT=setTimeout(save,600);}
+function sched(){clearTimeout(saveT);saveT=setTimeout(doSave,600);}
 
 function loadData(){
   let loaded=false;
@@ -489,15 +635,16 @@ function loadData(){
   render();
 }
 function initDefault(){
-  const today='2026-05-23', cfg=getCfg();
-  arts=INIT.map(a=>({id:nid++,ref:a.ref,nom:a.nom,prixVente:a.prixVente,achatEur:null,comm:cfg.comm,date:today,vendu:false,dateVente:null}));
+  const today='2026-05-23',cfg=getCfg();
+  arts=INIT.map(a=>({id:nid++,ref:a.ref,nom:a.nom,prixVente:a.prixVente,achatEur:null,
+    comm:cfg.comm,marge:cfg.marge,type:'import',date:today,vendu:false,dateVente:null}));
   sched();
 }
 function resetAll(){
   if(!confirm('Supprimer tout et réinitialiser ?')) return;
   arts=[];nid=1;
   localStorage.removeItem(KS.a);localStorage.removeItem(KS.c);
-  applyCfg({taux:3.3937,comm:30,marge:40,p1j:30,p2j:60,p3j:90});
+  applyCfg({taux:3.3937,comm:30,marge:30,p1j:30,p2j:60,p3j:90});
   initDefault();setSave('saved');render();
 }
 
@@ -506,7 +653,7 @@ function getCfg(){
   return{
     taux:parseFloat(document.getElementById('cfgTaux').value)||3.3937,
     comm:parseInt(document.getElementById('cfgComm').value)||30,
-    marge:parseInt(document.getElementById('cfgMarge').value)||40,
+    marge:parseInt(document.getElementById('cfgMarge').value)||30,
     p1j:parseInt(document.getElementById('p1j').value)||30,
     p2j:parseInt(document.getElementById('p2j').value)||60,
     p3j:parseInt(document.getElementById('p3j').value)||90,
@@ -520,117 +667,149 @@ function applyCfg(c){
   if(c.p2j) document.getElementById('p2j').value=c.p2j;
   if(c.p3j) document.getElementById('p3j').value=c.p3j;
 }
-['cfgComm','cfgMarge'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',()=>{
-    document.getElementById(id+'Val').textContent=document.getElementById(id).value+'%';
-    updateHints();sched();
-  });
-});
-['cfgTaux','p1j','p2j','p3j'].forEach(id=>document.getElementById(id).addEventListener('input',sched));
 function applyAll(){const cfg=getCfg();arts.forEach(a=>a.comm=cfg.comm);render();sched();}
-function updateHints(){
+function initFormDefaults(){
   const cfg=getCfg();
-  document.getElementById('margeHint').textContent=cfg.marge+'%';
-  document.getElementById('commHint').textContent=cfg.comm+'%';
-  document.getElementById('mCommLabel').textContent='(déf. '+cfg.comm+'%)';
+  syncParam('mComm',cfg.comm); syncParam('mCommSlider',cfg.comm);
+  syncParam('mMarge',cfg.marge); syncParam('mMargeSlider',cfg.marge);
+  calcPreview();
 }
 
-// ── CALCUL ──
-function calcBenef(pv, eur, comm, taux){
-  if(!eur||eur<=0) return null;
-  return pv*(1-comm/100)-eur*taux;
-}
-function getDays(ds){return Math.max(0,Math.floor((new Date()-new Date(ds))/86400000));}
-function getDepCls(days,c){
-  if(days>=c.p3j) return 'dep-p3';
-  if(days>=c.p2j) return 'dep-p2';
-  if(days>=c.p1j) return 'dep-p1';
-  return '';
-}
-function getDepLabel(days,c){
-  if(days>=c.p3j) return '🚨 '+days+'j';
-  if(days>=c.p2j) return '🔴 '+days+'j';
-  if(days>=c.p1j) return '⚠️ '+days+'j';
-  return days+'j';
+// ── PARAM SYNC ──
+function syncParam(targetId, val){
+  const el=document.getElementById(targetId);
+  if(el) el.value=val;
 }
 
-// ── VENDU TOGGLE ──
-function toggleVendu(id){
-  const art=arts.find(a=>a.id===id);if(!art) return;
-  if(!art.vendu){
-    art.vendu=true;
-    art.dateVente=new Date().toISOString().split('T')[0];
+// ── CALCUL PREVIEW ──
+function calcPreview(){
+  const achat=parseFloat(document.getElementById('mAchat').value)||0;
+  const comm=parseFloat(document.getElementById('mComm').value)||0;
+  const marge=parseFloat(document.getElementById('mMarge').value)||0;
+  const taux=parseFloat(document.getElementById('cfgTaux').value)||3.3937;
+
+  // Conversion DT
+  const achatDT=achat*taux;
+  const dtEl=document.getElementById('mAchatDT');
+  if(achat>0){dtEl.textContent=achatDT.toFixed(2);dtEl.style.color='var(--green)';}
+  else{dtEl.textContent='—';dtEl.style.color='var(--gray-400)';}
+
+  // Calcul prix de vente suggéré
+  const denom=1-comm/100-marge/100;
+  const box=document.getElementById('prixCalcBox');
+  const valEl=document.getElementById('prixSuggere');
+  const formEl=document.getElementById('prixCalcFormule');
+  const detEl=document.getElementById('prixCalcDetail');
+
+  if(achat<=0){
+    suggestedPrice=null;
+    valEl.textContent='—';
+    formEl.textContent='Saisir le prix d\'achat';
+    detEl.textContent='—';
+    return;
+  }
+  if(denom<=0){
+    suggestedPrice=null;
+    valEl.textContent='⚠️ Invalide';
+    formEl.textContent='Commission + Marge ≥ 100%';
+    detEl.textContent='';
+    return;
+  }
+
+  suggestedPrice=achatDT/denom;
+  valEl.textContent=suggestedPrice.toFixed(2)+' DT';
+  formEl.textContent=achatDT.toFixed(2)+' DT ÷ (1 - '+comm+'% - '+marge+'%)';
+
+  const commMont=suggestedPrice*comm/100;
+  const benefNet=suggestedPrice-commMont-achatDT;
+  detEl.innerHTML=
+    'Commission : '+commMont.toFixed(2)+' DT<br>'+
+    'Ton bénéfice : <strong>+'+benefNet.toFixed(2)+' DT</strong><br>'+
+    'Marge nette : '+(benefNet/suggestedPrice*100).toFixed(1)+'%';
+
+  // Pré-remplir le champ prix final si vide ou si c'était la valeur suggérée
+  const pvInput=document.getElementById('mPrixVente');
+  const currentPv=parseFloat(pvInput.value);
+  if(!currentPv||pvInput.dataset.wasSuggested==='true'){
+    pvInput.value=suggestedPrice.toFixed(2);
+    pvInput.dataset.wasSuggested='true';
+    pvInput.classList.remove('modified');
+    document.getElementById('btnApplySuggested').style.display='none';
+    updatePrixInfo();
+  }
+}
+
+function checkModified(){
+  const pvInput=document.getElementById('mPrixVente');
+  const pv=parseFloat(pvInput.value);
+  pvInput.dataset.wasSuggested='false';
+  if(suggestedPrice&&Math.abs(pv-suggestedPrice)>0.1){
+    pvInput.classList.add('modified');
+    document.getElementById('btnApplySuggested').style.display='flex';
   } else {
-    if(!confirm('Marquer comme non vendu ?')) return;
-    art.vendu=false;art.dateVente=null;
+    pvInput.classList.remove('modified');
+    document.getElementById('btnApplySuggested').style.display='none';
   }
-  render();sched();
+  updatePrixInfo();
 }
 
-// ── INLINE UPDATE ──
-function updAchat(id,val){
-  const art=arts.find(a=>a.id===id);if(!art) return;
-  const v=parseFloat(val);art.achatEur=isNaN(v)||v<=0?null:v;
-  refreshCard(id);sched();
-}
-function updComm(id,val){
-  const art=arts.find(a=>a.id===id);if(!art) return;
-  art.comm=parseInt(val)||0;refreshCard(id);sched();
+function applySuggested(){
+  if(!suggestedPrice) return;
+  const pvInput=document.getElementById('mPrixVente');
+  pvInput.value=suggestedPrice.toFixed(2);
+  pvInput.dataset.wasSuggested='true';
+  pvInput.classList.remove('modified');
+  document.getElementById('btnApplySuggested').style.display='none';
+  updatePrixInfo();
 }
 
-function refreshCard(id){
-  const art=arts.find(a=>a.id===id),cfg=getCfg();
-  if(!art) return;
-  const card=document.getElementById('card-'+id);if(!card) return;
-  const benef=calcBenef(art.prixVente,art.achatEur,art.comm,cfg.taux);
-  const inp=document.getElementById('ia-'+id);
-  if(inp){inp.classList.remove('ok','ko');if(benef!==null) inp.classList.add(benef>=0?'ok':'ko');}
-  // update kv cells
-  const kvADT=card.querySelector('.kv-adt');
-  if(kvADT) kvADT.textContent=art.achatEur&&art.achatEur>0?(art.achatEur*cfg.taux).toFixed(2)+' DT':'—';
-  const kvCD=card.querySelector('.kv-cd');
-  if(kvCD) kvCD.textContent=(art.prixVente*art.comm/100).toFixed(2)+' DT';
-  const kvB=card.querySelector('.kv-benef');
-  if(kvB){
-    if(art.vendu){
-      if(benef===null){kvB.textContent='Saisir prix achat';kvB.className='kv2 orange kv-benef';}
-      else{kvB.textContent=(benef>=0?'+':'')+benef.toFixed(2)+' DT';kvB.className='kv2 '+(benef>=0?'green':'red')+' kv-benef';}
-    } else {
-      if(benef===null){kvB.textContent='—';kvB.className='kv2 gray kv-benef';}
-      else{kvB.textContent='~'+(benef>=0?'+':'')+benef.toFixed(2)+' DT';kvB.className='kv2 '+(benef>=0?'green':'red')+' kv-benef';}
-    }
+function updatePrixInfo(){
+  const pv=parseFloat(document.getElementById('mPrixVente').value)||0;
+  const achat=parseFloat(document.getElementById('mAchat').value)||0;
+  const comm=parseFloat(document.getElementById('mComm').value)||0;
+  const taux=parseFloat(document.getElementById('cfgTaux').value)||3.3937;
+  const infoEl=document.getElementById('mPrixInfo');
+  if(pv>0&&achat>0){
+    const achatDT=achat*taux;
+    const benef=pv*(1-comm/100)-achatDT;
+    const margeR=benef/pv*100;
+    infoEl.innerHTML='Bénéfice net réel : <strong style="color:'+(benef>=0?'var(--green)':'var(--red)')+'">'+(benef>=0?'+':'')+benef.toFixed(2)+' DT</strong> · Marge : '+margeR.toFixed(1)+'%';
+  } else {
+    infoEl.textContent='';
   }
-  renderSummary(cfg);
-}
-
-function deleteArt(id){
-  if(!confirm('Supprimer cet article ?')) return;
-  arts=arts.filter(a=>a.id!==id);render();sched();
 }
 
 // ── AJOUT MANUEL ──
-document.getElementById('mDate').value=new Date().toISOString().split('T')[0];
 function addManual(){
   const cfg=getCfg();
   const nom=document.getElementById('mNom').value.trim();
-  const pv=parseFloat(document.getElementById('mPrixVente').value);
   const ref=document.getElementById('mRef').value.trim();
-  const achat=parseFloat(document.getElementById('mAchat').value)||null;
-  const commRaw=document.getElementById('mComm').value;
-  const comm=commRaw!==''?parseFloat(commRaw):cfg.comm;
+  const achat=parseFloat(document.getElementById('mAchat').value);
+  const comm=parseFloat(document.getElementById('mComm').value)||0;
+  const marge=parseFloat(document.getElementById('mMarge').value)||0;
+  const pv=parseFloat(document.getElementById('mPrixVente').value);
   const date=document.getElementById('mDate').value;
   const showErr=msg=>{const e=document.getElementById('mErr');e.textContent=msg;e.style.display='block';setTimeout(()=>e.style.display='none',3500);};
   if(!nom) return showErr("Veuillez entrer le nom de l'article.");
+  if(isNaN(achat)||achat<=0) return showErr("Prix d'achat invalide.");
   if(isNaN(pv)||pv<=0) return showErr('Prix de vente invalide.');
-  if(isNaN(comm)||comm<0||comm>=100) return showErr('Commission invalide (0–99%).');
+  if((comm+marge)>=100) return showErr('Commission + Marge ≥ 100%.');
   if(!date) return showErr('Veuillez sélectionner une date.');
-  arts.push({id:nid++,ref,nom,prixVente:pv,achatEur:achat&&achat>0?achat:null,comm,date,vendu:false,dateVente:null});
+  arts.push({id:nid++,ref,nom,prixVente:pv,achatEur:achat,comm,marge,type:'manuel',date,vendu:false,dateVente:null});
+  // Reset form
   document.getElementById('mNom').value='';
-  document.getElementById('mPrixVente').value='';
   document.getElementById('mRef').value='';
   document.getElementById('mAchat').value='';
-  document.getElementById('mComm').value='';
-  document.getElementById('mDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('mPrixVente').value='';
+  document.getElementById('mPrixVente').dataset.wasSuggested='false';
+  document.getElementById('mPrixVente').classList.remove('modified');
+  document.getElementById('btnApplySuggested').style.display='none';
+  document.getElementById('mAchatDT').textContent='—';
+  document.getElementById('prixSuggere').textContent='—';
+  document.getElementById('prixCalcFormule').textContent="Saisir le prix d'achat";
+  document.getElementById('prixCalcDetail').textContent='—';
+  document.getElementById('mPrixInfo').textContent='';
+  suggestedPrice=null;
   const ok=document.getElementById('mOk');ok.style.display='block';setTimeout(()=>ok.style.display='none',2000);
   render();sched();
 }
@@ -658,8 +837,7 @@ function handleFile(e){
   r.readAsDataURL(f);
 }
 function resetUpload(){
-  imgB64=null;imgType=null;
-  document.getElementById('fileInput').value='';
+  imgB64=null;imgType=null;document.getElementById('fileInput').value='';
   document.getElementById('uploadSection').style.display='block';
   document.getElementById('previewSection').style.display='none';
   document.getElementById('extractedSection').style.display='none';
@@ -714,16 +892,59 @@ function importStock(){
   const valid=extRows.filter(r=>r.nom.trim()&&r.prix>0);
   if(!valid.length){const e=document.getElementById('impErr');e.textContent='Aucun article valide.';e.style.display='block';setTimeout(()=>e.style.display='none',3000);return;}
   const today=new Date().toISOString().split('T')[0];
-  valid.forEach(r=>arts.push({id:nid++,ref:r.ref||'',nom:r.nom.trim(),prixVente:r.prix,achatEur:null,comm:cfg.comm,date:today,vendu:false,dateVente:null}));
+  valid.forEach(r=>arts.push({id:nid++,ref:r.ref||'',nom:r.nom.trim(),prixVente:r.prix,achatEur:null,
+    comm:cfg.comm,marge:cfg.marge,type:'import',date:today,vendu:false,dateVente:null}));
   render();sched();resetUpload();sw('stock');
 }
 
 // ── FILTER ──
-function setFilter(f,btn){
-  curFilter=f;
-  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');render();
+function setFilter(f,btn){curFilter=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+
+// ── CALCUL ──
+function calcBenef(pv,eur,comm,taux){if(!eur||eur<=0) return null;return pv*(1-comm/100)-eur*taux;}
+function getDays(ds){return Math.max(0,Math.floor((new Date()-new Date(ds))/86400000));}
+function getDepCls(days,c){if(days>=c.p3j)return 'dep-p3';if(days>=c.p2j)return 'dep-p2';if(days>=c.p1j)return 'dep-p1';return '';}
+function getDepLabel(days,c){if(days>=c.p3j)return '🚨 '+days+'j';if(days>=c.p2j)return '🔴 '+days+'j';if(days>=c.p1j)return '⚠️ '+days+'j';return days+'j';}
+
+// ── VENDU TOGGLE ──
+function toggleVendu(id){
+  const art=arts.find(a=>a.id===id);if(!art) return;
+  if(!art.vendu){art.vendu=true;art.dateVente=new Date().toISOString().split('T')[0];}
+  else{if(!confirm('Marquer comme non vendu ?')) return;art.vendu=false;art.dateVente=null;}
+  render();sched();
 }
+
+// ── INLINE UPDATE ──
+function updAchat(id,val){
+  const art=arts.find(a=>a.id===id);if(!art) return;
+  const v=parseFloat(val);art.achatEur=isNaN(v)||v<=0?null:v;
+  refreshCard(id);sched();
+}
+function updComm(id,val){
+  const art=arts.find(a=>a.id===id);if(!art) return;
+  art.comm=parseInt(val)||0;refreshCard(id);sched();
+}
+function refreshCard(id){
+  const art=arts.find(a=>a.id===id),cfg=getCfg();if(!art) return;
+  const card=document.getElementById('card-'+id);if(!card) return;
+  const benef=calcBenef(art.prixVente,art.achatEur,art.comm,cfg.taux);
+  const inp=document.getElementById('ia-'+id);
+  if(inp){inp.classList.remove('ok','ko');if(benef!==null) inp.classList.add(benef>=0?'ok':'ko');}
+  const kvADT=card.querySelector('.kv-adt');if(kvADT) kvADT.textContent=art.achatEur&&art.achatEur>0?(art.achatEur*cfg.taux).toFixed(2)+' DT':'—';
+  const kvCD=card.querySelector('.kv-cd');if(kvCD) kvCD.textContent=(art.prixVente*art.comm/100).toFixed(2)+' DT';
+  const kvB=card.querySelector('.kv-benef');
+  if(kvB){
+    if(art.vendu){
+      if(benef===null){kvB.textContent='Saisir prix achat';kvB.className='kv2 orange kv-benef';}
+      else{kvB.textContent=(benef>=0?'+':'')+benef.toFixed(2)+' DT';kvB.className='kv2 '+(benef>=0?'green':'red')+' kv-benef';}
+    } else {
+      if(benef===null){kvB.textContent='—';kvB.className='kv2 gray kv-benef';}
+      else{kvB.textContent='~'+(benef>=0?'+':'')+benef.toFixed(2)+' DT';kvB.className='kv2 '+(benef>=0?'green':'red')+' kv-benef';}
+    }
+  }
+  renderSummary(cfg);
+}
+function deleteArt(id){if(!confirm('Supprimer cet article ?')) return;arts=arts.filter(a=>a.id!==id);render();sched();}
 
 // ── SUMMARY ──
 function renderSummary(cfg){
@@ -732,30 +953,28 @@ function renderSummary(cfg){
   el.style.display='block';fb.style.display='flex';
   document.getElementById('bannerComm').textContent=cfg.comm+'%';
   document.getElementById('bannerTaux').textContent=cfg.taux.toFixed(4);
-  let nStock=0,nVendu=0,totBenef=0,totEur=0;
+  let nS=0,nV=0,tB=0,tE=0;
   arts.forEach(a=>{
-    if(a.vendu) nVendu++;
-    else nStock++;
-    if(a.achatEur&&a.achatEur>0) totEur+=a.achatEur;
-    if(a.vendu){const b=calcBenef(a.prixVente,a.achatEur,a.comm,cfg.taux);if(b!==null) totBenef+=b;}
+    if(a.vendu)nV++;else nS++;
+    if(a.achatEur&&a.achatEur>0)tE+=a.achatEur;
+    if(a.vendu){const b=calcBenef(a.prixVente,a.achatEur,a.comm,cfg.taux);if(b!==null)tB+=b;}
   });
-  document.getElementById('s-stock').textContent=nStock;
-  document.getElementById('s-vendus').textContent=nVendu;
+  document.getElementById('s-stock').textContent=nS;
+  document.getElementById('s-vendus').textContent=nV;
   const sb=document.getElementById('s-benef');
-  sb.textContent=nVendu?(totBenef>=0?'+':'')+totBenef.toFixed(2)+' DT':'—';
-  sb.className='sc-val '+(totBenef>=0?'green':'red');
-  document.getElementById('s-eur').textContent=totEur>0?totEur.toFixed(2)+' €':'—';
+  sb.textContent=nV?(tB>=0?'+':'')+tB.toFixed(2)+' DT':'—';
+  sb.className='sc-val '+(tB>=0?'green':'red');
+  document.getElementById('s-eur').textContent=tE>0?tE.toFixed(2)+' €':'—';
 }
 
 // ── RENDER ──
 function render(){
   const cfg=getCfg();
-  updateHints();
   const list=document.getElementById('articles-list');
   if(!arts.length){
     document.getElementById('sum-section').style.display='none';
     document.getElementById('filterBar').style.display='none';
-    list.innerHTML=`<div class="empty-state"><i class="ti ti-package"></i><p>Stock vide — va dans <strong>Ajouter</strong><br>pour créer tes articles</p></div>`;
+    list.innerHTML=`<div class="empty-state"><i class="ti ti-package"></i><p>Stock vide — va dans <strong>Ajouter</strong></p></div>`;
     return;
   }
   let filtered=[...arts];
@@ -763,21 +982,17 @@ function render(){
   else if(curFilter==='vendu') filtered=arts.filter(a=>a.vendu);
   else if(curFilter==='manque') filtered=arts.filter(a=>!a.achatEur||a.achatEur<=0);
 
-  const opts=[0,10,15,20,25,30,35,40,50].map(v=>`<option value="${v}">${v}%</option>`).join('');
-
   list.innerHTML=filtered.map(a=>{
     const benef=calcBenef(a.prixVente,a.achatEur,a.comm,cfg.taux);
     const achatTnd=a.achatEur&&a.achatEur>0?a.achatEur*cfg.taux:null;
-    const commDT=(a.prixVente*a.comm/100);
+    const commDT=a.prixVente*a.comm/100;
     const days=getDays(a.date);
     const depCls=!a.vendu?getDepCls(days,cfg):'';
     const depLabel=!a.vendu?getDepLabel(days,cfg):days+'j';
     const cardCls=a.vendu?'vendu':('en-stock '+depCls);
-    // Badge principal
-    let mainBadge, mainBadgeCls;
-    if(a.vendu){mainBadge='✅ Vendu';mainBadgeCls='badge-vendu';}
-    else{mainBadge='📦 En stock';mainBadgeCls='badge-stock';}
-    // Bénéfice affiché
+    const mainBadge=a.vendu?'✅ Vendu':'📦 En stock';
+    const mainBadgeCls=a.vendu?'badge-vendu':'badge-stock';
+    const typeTag=a.type==='manuel'?'<span class="tag-type tag-manuel">Manuel</span>':'<span class="tag-type tag-import">Import</span>';
     let benefTxt,benefCls;
     if(a.vendu){
       if(benef===null){benefTxt='Saisir prix achat';benefCls='orange';}
@@ -790,42 +1005,51 @@ function render(){
     const selOpts=[0,10,15,20,25,30,35,40,50].map(v=>`<option value="${v}"${v===a.comm?' selected':''}>${v}%</option>`).join('');
     const toggleLabel=a.vendu?'<i class="ti ti-x" style="font-size:13px;"></i> Non vendu':'<i class="ti ti-check" style="font-size:13px;"></i> Marquer vendu';
     const toggleCls='sold-toggle'+(a.vendu?' vendu':'');
-    // Section bénéfice réalisé (visible uniquement si vendu)
-    const benefRealise=a.vendu&&benef!==null?`
-      <div class="vendu-info" style="margin-top:10px;">
-        <div class="vendu-info-left">
-          <div>Bénéfice réalisé</div>
-          <div style="font-size:11px;opacity:.8;">Vendu le ${a.dateVente||'—'}</div>
-        </div>
-        <div class="vendu-info-right">${benef>=0?'+':''}${benef.toFixed(2)} DT</div>
-      </div>`:'';
+    const vendBox=a.vendu&&benef!==null?`<div class="vendu-box"><div class="vb-left"><div>Bénéfice réalisé</div><div style="font-size:11px;opacity:.8;">Vendu le ${a.dateVente||'—'}</div></div><div class="vb-right">${benef>=0?'+':''}${benef.toFixed(2)} DT</div></div>`:'';
+    // Achat row : manuel = achat déjà connu, import = saisie inline
+    const achatRow=a.type==='manuel'&&a.achatEur?
+      `<span class="il">Achat : <strong>${a.achatEur.toFixed(2)} € (${(a.achatEur*cfg.taux).toFixed(2)} DT)</strong></span>
+       <span class="il" style="margin-left:4px;">Comm :</span>
+       <select class="cs" onchange="updComm(${a.id},this.value)">${selOpts}</select>` :
+      `<span class="il">Achat :</span>
+       <input class="${inpCls}" id="ia-${a.id}" type="number" min="0" step="0.01"
+         value="${a.achatEur||''}" placeholder="€" inputmode="decimal" oninput="updAchat(${a.id},this.value)">
+       <span class="il">€</span>
+       <span class="il" style="margin-left:4px;">Comm :</span>
+       <select class="cs" onchange="updComm(${a.id},this.value)">${selOpts}</select>`;
     return `<div class="ac ${cardCls}" id="card-${a.id}">
       <div class="ac-top">
-        <div>
-          <div class="ac-name">${a.nom}</div>
-          <div class="ac-sub">${a.ref?a.ref+' · ':''} ${depLabel}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="ac-name">${a.nom}${typeTag}</div>
+          <div class="ac-sub">${a.ref?a.ref+' · ':''}${depLabel}</div>
         </div>
         <span class="badge ${mainBadgeCls}">${mainBadge}</span>
       </div>
       <div class="ag ag4">
-        <div class="kv"><span class="kl">Prix affiché vendeuse</span><span class="kv2 blue">${a.prixVente.toFixed(2)} DT</span></div>
-        <div class="kv"><span class="kl">Commission vendeuse (${a.comm}%)</span><span class="kv2 kv-cd">${commDT.toFixed(2)} DT</span></div>
-        <div class="kv"><span class="kl">Ton achat <span class="tp tp-d" style="font-size:9px;">DT</span></span><span class="kv2 kv-adt">${achatTnd?achatTnd.toFixed(2)+' DT':'—'}</span></div>
-        <div class="kv"><span class="kl">${a.vendu?'Bénéfice réalisé':'Bénéfice prévisionnel'}</span><span class="kv2 ${benefCls} kv-benef">${benefTxt}</span></div>
-      </div>
-      ${benefRealise}
-      <div class="ac-footer">
-        <div class="ir">
-          <span class="il">Achat :</span>
-          <input class="${inpCls}" id="ia-${a.id}" type="number" min="0" step="0.01"
-            value="${a.achatEur||''}" placeholder="€" inputmode="decimal"
-            oninput="updAchat(${a.id},this.value)">
-          <span class="il">€</span>
-          <span class="il" style="margin-left:4px;">Comm :</span>
-          <select class="cs" onchange="updComm(${a.id},this.value)">${selOpts}</select>
+        <div class="kv"><span class="kl">💰 Prix de vente</span>
+          <div id="pv-display-${a.id}" class="pv-display" onclick="editPrix(${a.id})">
+            <span class="kv2 blue" id="pv-val-${a.id}">${a.prixVente.toFixed(2)} DT</span>
+            <span class="pv-edit-icon"><i class="ti ti-pencil"></i></span>
+          </div>
+          <div id="pv-edit-${a.id}" class="pv-input-wrap" style="display:none;">
+            <input class="pv-input" id="pv-inp-${a.id}" type="number" min="0" step="0.5"
+              value="${a.prixVente.toFixed(2)}" inputmode="decimal"
+              onkeydown="if(event.key==='Enter')confirmPrix(${a.id});if(event.key==='Escape')cancelPrix(${a.id})">
+            <button class="pv-confirm" onclick="confirmPrix(${a.id})" title="Confirmer"><i class="ti ti-check" style="font-size:13px;"></i></button>
+            <button class="pv-cancel" onclick="cancelPrix(${a.id})" title="Annuler"><i class="ti ti-x" style="font-size:13px;"></i></button>
+          </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          <button class="${toggleCls}" onclick="toggleVendu(${a.id})">${toggleLabel}</button>
+        <div class="kv"><span class="kl">🏪 Commission</span><span class="kv2 kv-cd">${commDT.toFixed(2)} DT</span></div>
+        <div class="kv"><span class="kl">🛒 Ton achat</span><span class="kv2 kv-adt">${achatTnd?achatTnd.toFixed(2)+' DT':'—'}</span></div>
+        <div class="kv"><span class="kl">${a.vendu?'✅ Bénéfice réalisé':'📊 Bénéfice estimé'}</span><span class="kv2 ${benefCls} kv-benef">${benefTxt}</span></div>
+      </div>
+      ${vendBox}
+      <div class="ac-footer">
+        <div class="ir" style="flex-wrap:wrap;gap:8px;">
+          ${achatRow}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;width:100%;justify-content:space-between;padding-top:4px;">
+          <button class="${toggleCls}" onclick="toggleVendu(${a.id})" style="flex:1;">${toggleLabel}</button>
           <button class="del-btn" onclick="deleteArt(${a.id})"><i class="ti ti-trash"></i></button>
         </div>
       </div>
@@ -835,6 +1059,36 @@ function render(){
   renderSummary(cfg);
 }
 
+
+// ── EDIT PRIX DE VENTE ──
+function editPrix(id){
+  document.getElementById('pv-display-'+id).style.display='none';
+  const wrap=document.getElementById('pv-edit-'+id);
+  wrap.style.display='flex';
+  const inp=document.getElementById('pv-inp-'+id);
+  inp.focus();inp.select();
+}
+function confirmPrix(id){
+  const inp=document.getElementById('pv-inp-'+id);
+  const v=parseFloat(inp.value);
+  if(isNaN(v)||v<=0){inp.style.borderColor='var(--red)';return;}
+  const art=arts.find(a=>a.id===id);
+  if(!art) return;
+  art.prixVente=v;
+  // Update display
+  document.getElementById('pv-val-'+id).textContent=v.toFixed(2)+' DT';
+  cancelPrix(id);
+  refreshCard(id);
+  sched();
+}
+function cancelPrix(id){
+  const art=arts.find(a=>a.id===id);
+  if(art) document.getElementById('pv-inp-'+id).value=art.prixVente.toFixed(2);
+  document.getElementById('pv-display-'+id).style.display='flex';
+  document.getElementById('pv-edit-'+id).style.display='none';
+}
+
+document.getElementById('mDate').value=new Date().toISOString().split('T')[0];
 loadData();
 </script>
 </body>
