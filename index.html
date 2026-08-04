@@ -10,7 +10,7 @@
 <title>Stock & Bénéfice</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/tabler-icons.min.css">
 <style>
-:root{--bl:#185FA5;--bl-l:#E6F1FB;--gr:#3B6D11;--gr-l:#EAF3DE;--rd:#A32D2D;--rd-l:#FCEBEB;--or:#854F0B;--or-l:#FAEEDA;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+:root{--bl:#185FA5;--bl-l:#E6F1FB;--gr:#3B6D11;--gr-l:#EAF3DE;--rd:#A32D2D;--rd-l:#FCEBEB;--or:#854F0B;--or-l:#FAEEDA;--tq:#0F6E56;--tq-l:#E1F5EE;--gy2:#5F5E5A;--gy2-l:#F1EFE8;--vio:#534AB7;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:15px;background:#f3f4f6;color:#111827}
 .app{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto;background:#f3f4f6}
@@ -39,40 +39,59 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:15px;bac
 .scl{font-size:10px;color:#6b7280;margin-bottom:3px}
 .scv{font-size:20px;font-weight:600;color:#111827}
 .scv.bl{color:var(--bl)}.scv.gr{color:var(--gr)}.scv.rd{color:var(--rd)}.scv.or{color:var(--or)}
+.sc-sub{font-size:11px;color:#9ca3af;margin-top:1px}
+.stitle{font-size:11px;font-weight:600;color:#374151;display:flex;align-items:center;gap:5px;margin:2px 2px 6px}
+.sc-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.searchbar{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid #e5e7eb;border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.searchbar i{font-size:16px;color:#9ca3af}
+.searchbar input{flex:1;border:none;background:transparent;font-size:14px;color:#111827;outline:none;font-family:var(--font)}
+.searchbar .clr{background:none;border:none;color:#9ca3af;cursor:pointer;font-size:15px;padding:0;display:none}
 .fbar{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
 .fbar::-webkit-scrollbar{display:none}
 .fb{padding:5px 12px;border-radius:20px;border:1px solid #e5e7eb;background:white;font-size:11px;cursor:pointer;color:#6b7280;white-space:nowrap;flex-shrink:0;font-family:var(--font)}
 .fb.active{background:var(--bl);color:white;border-color:var(--bl)}
 .ss{flex:1;overflow-y:auto;padding:8px 14px 14px;-webkit-overflow-scrolling:touch}
 
+/* CATEGORY HEADER */
+.cat-hd{display:flex;align-items:center;gap:8px;padding:14px 4px 6px}
+.cat-hd:first-child{padding-top:6px}
+.cat-hd i{font-size:15px}
+.cat-hd .cn{font-size:12px;font-weight:600;color:#374151;text-transform:uppercase;letter-spacing:.4px}
+.cat-hd .cc{font-size:11px;color:#9ca3af}
+.cat-hd .cl{flex:1;height:1px;background:#e5e7eb}
+
 /* ARTICLE CARD */
 .ac{background:white;border-radius:14px;margin-bottom:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .ac-acc{height:3px}
-.ac-acc.stk{background:var(--bl)}.ac-acc.vnd{background:var(--gr)}
+.ac-acc.stk{background:var(--bl)}.ac-acc.vnd{background:var(--gr)}.ac-acc.dep{background:#1D9E75}
 .ac-acc.dp1{background:#EF9F27}.ac-acc.dp2{background:#D85A30}.ac-acc.dp3{background:var(--rd)}
 .ac-body{padding:12px}
 .ac-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px}
 .ac-nm{font-size:13px;font-weight:600;flex:1;line-height:1.35;color:#111827}
 .ac-sb{font-size:10px;color:#9ca3af;margin-top:2px}
-.bge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.bge-col{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0}
+.bge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
 .bge.stk{background:var(--bl-l);color:var(--bl)}.bge.vnd{background:var(--gr-l);color:var(--gr)}
+.bge.dep{background:var(--tq-l);color:var(--tq)}.bge.ndep{background:var(--gy2-l);color:var(--gy2)}
 .kg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .kv{display:flex;flex-direction:column;gap:2px;background:#f9fafb;border-radius:10px;padding:8px 10px}
 .kl{font-size:9px;font-weight:500;color:#6b7280;text-transform:uppercase;letter-spacing:.3px}
 .kv2{font-size:14px;font-weight:600;color:#111827;margin-top:2px}
 .kv2.bl{color:var(--bl)}.kv2.gr{color:var(--gr)}.kv2.rd{color:var(--rd)}.kv2.or{color:var(--or)}.kv2.gy{color:#9ca3af;font-weight:400}
+.kv2-sub{font-size:11px;color:#9ca3af;font-weight:400}
+.tt-est{font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;background:var(--or-l);color:var(--or);margin-left:4px;vertical-align:middle}
 .vbox{background:var(--gr-l);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .vbl{font-size:11px;color:var(--gr);font-weight:500}.vbr{font-size:18px;font-weight:700;color:var(--gr)}
 .ac-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .il{font-size:10px;color:#6b7280;white-space:nowrap}
-.ii{width:68px;padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:14px;text-align:center;font-weight:600;outline:none;background:#f9fafb;color:#111827;font-family:var(--font)}
-.ii:focus{border-color:var(--bl)}
-.ii.ok{border-color:var(--gr);background:var(--gr-l);color:var(--gr)}
-.ii.ko{border-color:var(--rd);background:var(--rd-l);color:var(--rd)}
+.mrg-w{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border:1.5px solid var(--bl);border-radius:10px;background:var(--bl-l)}
+.mrg-w input{width:28px;border:none;background:transparent;color:var(--bl);font-size:12px;font-weight:600;text-align:center;padding:0;outline:none;font-family:var(--font)}
+.mrg-w span{font-size:11px;color:var(--bl);font-weight:600}
 select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:12px;outline:none;background:white;color:#111827;cursor:pointer;font-family:var(--font)}
 .ac-acts{display:flex;gap:6px}
 .stgl{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;cursor:pointer;font-size:12px;font-weight:500;color:#6b7280;font-family:var(--font)}
 .stgl.vnd{background:var(--gr-l);border-color:var(--gr);color:var(--gr)}
+.stgl.dep{background:var(--tq-l);border-color:#5DCAA5;color:var(--tq)}
 .delbtn{width:40px;height:40px;border-radius:10px;border:none;background:#f9fafb;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0}
 .delbtn:active{background:var(--rd-l);color:var(--rd)}
 .pv-row{display:flex;align-items:center;gap:4px;cursor:pointer}
@@ -97,8 +116,10 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
 .ctitle{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px;color:#111827}
 .fg{margin-bottom:10px}
 .fl{font-size:11px;font-weight:500;color:#6b7280;display:block;margin-bottom:5px}
+.req{color:var(--rd)}
 .fi{width:100%;padding:11px 13px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:16px;background:white;color:#111827;outline:none;-webkit-appearance:none;font-family:var(--font)}
 .fi:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+select.fi{cursor:pointer}
 .fr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .param-row{display:flex;align-items:center;gap:8px;background:#f9fafb;border-radius:12px;padding:10px 12px;margin-bottom:6px;border:1px solid #e5e7eb}
 .param-row i{font-size:14px;color:#9ca3af;flex-shrink:0}
@@ -131,7 +152,7 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
 /* CONFIG */
 .cfg-sc{flex:1;overflow-y:auto;padding:12px 14px 14px}
 .cg{margin-bottom:12px}
-.cl{font-size:11px;font-weight:500;color:#6b7280;margin-bottom:5px;display:block}
+.cl2{font-size:11px;font-weight:500;color:#6b7280;margin-bottom:5px;display:block}
 .ci{width:100%;padding:11px 13px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:16px;background:white;color:#111827;outline:none;-webkit-appearance:none;font-family:var(--font)}
 .ci:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(24,95,165,.1)}
 .rw{display:flex;align-items:center;gap:8px;padding:4px 0}
@@ -145,6 +166,15 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
 .btn-d{width:100%;padding:13px;background:white;color:var(--rd);border:1px solid #FCA5A5;border-radius:12px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font)}
 .btn-d:active{background:var(--rd-l)}
 .api-warn{background:var(--or-l);border:1px solid #F5D98A;border-radius:10px;padding:10px 12px;font-size:11px;color:var(--or);margin-bottom:10px;line-height:1.6}
+.cat-edit-row{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #f3f4f6}
+.cat-edit-row:last-child{border-bottom:none}
+.cat-edit-row .cname{flex:1;font-size:13px;color:#111827;font-weight:500}
+.scat-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;background:#f9fafb;color:#6b7280;border:1px solid #e5e7eb;margin:2px}
+.scat-chip button{background:none;border:none;color:#c0392b;cursor:pointer;font-size:11px;padding:0;display:flex;align-items:center}
+.mini-add{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--bl-l);color:var(--bl);border:1px dashed var(--bl);cursor:pointer;margin:2px;font-family:var(--font)}
+.cat-block{background:#f9fafb;border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1px solid #e5e7eb}
+.cat-block-hd{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.cat-block-hd .cbn{font-size:12px;font-weight:600;color:#374151;flex:1}
 </style>
 </head>
 <body>
@@ -163,14 +193,24 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
       <div class="sg">
         <div class="sc"><div class="scl">En stock</div><div class="scv bl" id="sS">—</div></div>
         <div class="sc"><div class="scl">Vendus</div><div class="scv gr" id="sV">—</div></div>
-        <div class="sc"><div class="scl">Bénéfice réalisé</div><div class="scv" id="sB">—</div></div>
-        <div class="sc"><div class="scl">Investi total</div><div class="scv" id="sE">—</div></div>
+        <div class="sc"><div class="scl">Bénéfice réalisé</div><div class="scv" id="sB">—</div><div class="sc-sub" id="sBE"></div></div>
+        <div class="sc"><div class="scl">Investi total</div><div class="scv" id="sE">—</div><div class="sc-sub" id="sEE"></div></div>
+      </div>
+      <div class="stitle"><i class="ti ti-trending-up" style="font-size:13px;color:var(--bl)" aria-hidden="true"></i>Bénéfice futur potentiel</div>
+      <div class="sg">
+        <div class="sc"><div class="scl"><span class="sc-dot" style="background:#1D9E75"></span> Si déposés vendus</div><div class="scv" id="sFD" style="font-size:18px;color:var(--tq)">—</div><div class="sc-sub" id="sFDs"></div></div>
+        <div class="sc"><div class="scl"><span class="sc-dot" style="background:#888780"></span> Si non déposés vendus</div><div class="scv" id="sFN" style="font-size:18px">—</div><div class="sc-sub" id="sFNs"></div></div>
+      </div>
+      <div class="searchbar">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="text" id="srch" placeholder="Rechercher un article ou une réf…" oninput="onSearch(this.value)" autocomplete="off">
+        <button class="clr" id="srchClr" onclick="clearSearch()" aria-label="Effacer"><i class="ti ti-x" aria-hidden="true"></i></button>
       </div>
       <div class="fbar">
         <button class="fb active" onclick="setF('all',this)">Tous</button>
         <button class="fb" onclick="setF('stk',this)">En stock</button>
         <button class="fb" onclick="setF('vnd',this)">Vendus</button>
-        <button class="fb" onclick="setF('mq',this)">Achat manquant</button>
+        <button class="fb" onclick="setF('nd',this)">Non déposé</button>
       </div>
     </div>
     <div class="ss" id="artList"></div>
@@ -189,13 +229,17 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
         <div class="card">
           <p class="ctitle"><i class="ti ti-calculator" style="color:var(--bl)" aria-hidden="true"></i>Calculateur de prix</p>
           <div class="fr2">
-            <div class="fg" style="margin-bottom:0"><label class="fl">Nom *</label><input class="fi" type="text" id="mN" placeholder="ex: Robe longue" autocomplete="off"></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Nom <span class="req">*</span></label><input class="fi" type="text" id="mN" placeholder="ex: Robe longue" autocomplete="off"></div>
             <div class="fg" style="margin-bottom:0"><label class="fl">Référence</label><input class="fi" type="text" id="mR" placeholder="ART-XXXX"></div>
+          </div>
+          <div class="fr2" style="margin-top:10px">
+            <div class="fg" style="margin-bottom:0"><label class="fl">Catégorie</label><select class="fi" id="mCat" onchange="onCatSel('m')"></select></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Sous-catégorie</label><select class="fi" id="mScat"></select></div>
           </div>
           <hr class="div">
           <div class="fr2">
             <div class="fg" style="margin-bottom:0">
-              <label class="fl">Prix achat € *</label>
+              <label class="fl">Prix achat € <span class="req">*</span></label>
               <input class="fi" type="number" id="mA" min="0" step="0.01" placeholder="0.00" inputmode="decimal" oninput="calcPrev()">
               <div id="mADT" style="min-height:22px;margin-top:4px"></div>
             </div>
@@ -268,12 +312,17 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
         </div>
         <div id="extSec" style="display:none" class="card">
           <p class="ctitle"><i class="ti ti-list-check" style="color:var(--gr)" aria-hidden="true"></i><span id="extCnt">0</span> articles détectés</p>
-          <p style="font-size:11px;color:#6b7280;margin-bottom:10px">Vérifie et corrige avant d'importer.</p>
+          <p style="font-size:11px;color:#6b7280;margin-bottom:10px">Vérifie, choisis la catégorie et le prix d'achat avant d'importer.</p>
+          <div class="fr2" style="margin-bottom:8px">
+            <div><label class="fl">Catégorie (tous)</label><select class="fi" id="impCat" onchange="onCatSel('imp')"></select></div>
+            <div><label class="fl">Sous-catégorie</label><select class="fi" id="impScat"></select></div>
+          </div>
           <div style="overflow-x:auto">
             <table style="width:100%;border-collapse:collapse;font-size:12px">
               <thead><tr>
                 <th style="text-align:left;font-size:10px;color:#6b7280;padding:6px;border-bottom:1px solid #e5e7eb;font-weight:500">Article</th>
-                <th style="text-align:left;font-size:10px;color:#6b7280;padding:6px;border-bottom:1px solid #e5e7eb;font-weight:500">Prix DT</th>
+                <th style="text-align:left;font-size:10px;color:#6b7280;padding:6px;border-bottom:1px solid #e5e7eb;font-weight:500">Vente DT</th>
+                <th style="text-align:left;font-size:10px;color:#6b7280;padding:6px;border-bottom:1px solid #e5e7eb;font-weight:500">Achat €</th>
                 <th style="border-bottom:1px solid #e5e7eb"></th>
               </tr></thead>
               <tbody id="extBody"></tbody>
@@ -295,7 +344,7 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
       <div class="card">
         <p class="ctitle"><i class="ti ti-currency-euro" style="color:var(--bl)" aria-hidden="true"></i>Taux EUR → DT</p>
         <div class="cg">
-          <label class="cl">1 € =</label>
+          <label class="cl2">1 € =</label>
           <input class="ci" type="number" id="cfgT" step="0.0001" min="1" value="3.3937" inputmode="decimal" oninput="calcPrev();sched()">
           <p style="font-size:10px;color:#9ca3af;margin-top:4px">Banque Centrale de Tunisie — à mettre à jour manuellement</p>
         </div>
@@ -303,22 +352,38 @@ select.cs{padding:6px 8px;border:1.5px solid #e5e7eb;border-radius:10px;font-siz
       <div class="card">
         <p class="ctitle"><i class="ti ti-percentage" style="color:var(--bl)" aria-hidden="true"></i>Valeurs par défaut</p>
         <div class="cg">
-          <label class="cl">Commission par défaut (%)</label>
+          <label class="cl2">Commission par défaut (%)</label>
           <div class="rw"><span style="font-size:10px;color:#9ca3af">0%</span><input type="range" id="cfgC" min="0" max="50" step="1" value="30" oninput="document.getElementById('cfgCv').textContent=this.value+'%';sched()"><span style="font-size:10px;color:#9ca3af">50%</span><span class="rv" id="cfgCv">30%</span></div>
         </div>
         <div class="cg">
-          <label class="cl">Marge nette par défaut (%)</label>
+          <label class="cl2">Marge nette par défaut (%)</label>
           <div class="rw"><span style="font-size:10px;color:#9ca3af">5%</span><input type="range" id="cfgM" min="5" max="70" step="1" value="30" oninput="document.getElementById('cfgMv').textContent=this.value+'%';sched()"><span style="font-size:10px;color:#9ca3af">70%</span><span class="rv" id="cfgMv">30%</span></div>
         </div>
         <button class="btn-w" onclick="applyAll()"><i class="ti ti-refresh" style="font-size:14px" aria-hidden="true"></i>Appliquer commission à tous les articles</button>
       </div>
       <div class="card">
+        <p class="ctitle"><i class="ti ti-category" style="color:var(--bl)" aria-hidden="true"></i>Catégories</p>
+        <p style="font-size:11px;color:#6b7280;margin-bottom:10px">Gère tes catégories et sous-catégories.</p>
+        <div id="catEditor"></div>
+        <button class="btn-w" onclick="addCatPrompt()" style="margin-top:4px"><i class="ti ti-plus" style="font-size:14px" aria-hidden="true"></i>Ajouter une catégorie</button>
+      </div>
+      <div class="card">
         <p class="ctitle"><i class="ti ti-clock" style="color:var(--or)" aria-hidden="true"></i>Alertes ancienneté (jours)</p>
         <div class="prow">
-          <div class="pi pi1"><p class="pi-t" style="color:#854F0B">⚠️ Attention</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p1" value="30" inputmode="numeric" oninput="sched()"></div>
-          <div class="pi pi2"><p class="pi-t" style="color:#7A2D12">🔴 Urgent</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p2" value="60" inputmode="numeric" oninput="sched()"></div>
-          <div class="pi pi3"><p class="pi-t" style="color:var(--rd)">🚨 Critique</p><label class="cl">Après (j)</label><input class="ci" type="number" id="p3" value="90" inputmode="numeric" oninput="sched()"></div>
+          <div class="pi pi1"><p class="pi-t" style="color:#854F0B">⚠️ Attention</p><label class="cl2">Après (j)</label><input class="ci" type="number" id="p1" value="30" inputmode="numeric" oninput="sched()"></div>
+          <div class="pi pi2"><p class="pi-t" style="color:#7A2D12">🔴 Urgent</p><label class="cl2">Après (j)</label><input class="ci" type="number" id="p2" value="60" inputmode="numeric" oninput="sched()"></div>
+          <div class="pi pi3"><p class="pi-t" style="color:var(--rd)">🚨 Critique</p><label class="cl2">Après (j)</label><input class="ci" type="number" id="p3" value="90" inputmode="numeric" oninput="sched()"></div>
         </div>
+      </div>
+      <div class="card">
+        <p class="ctitle"><i class="ti ti-database-export" style="color:var(--gr)" aria-hidden="true"></i>Sauvegarde</p>
+        <p style="font-size:11px;color:#6b7280;margin-bottom:10px">Exporte tes données dans un fichier, ou restaure une sauvegarde.</p>
+        <button class="btn-w" onclick="exportData()" style="background:var(--gr-l);color:var(--gr);border-color:#A7D08C"><i class="ti ti-download" style="font-size:14px" aria-hidden="true"></i>Exporter mes données</button>
+        <label class="btn-w" style="margin-top:8px;cursor:pointer;position:relative">
+          <i class="ti ti-upload" style="font-size:14px" aria-hidden="true"></i>Importer des données
+          <input type="file" accept="application/json,.json" onchange="importData(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+        </label>
+        <div class="ok-m" id="ioMsg"></div>
       </div>
       <div class="card" style="border:1px solid #FCA5A5">
         <p class="ctitle" style="color:var(--rd)">Zone de danger</p>
@@ -355,8 +420,23 @@ const INIT=[
   {ref:'ART-004397',nom:'Sac Pinko vert militaire',pv:490},{ref:'ART-004395',nom:'Sac Aldo corail',pv:170},
   {ref:'ART-004394',nom:'Sac Michael Kors rose effet croco',pv:450},{ref:'ART-004396',nom:'Sac Michael Kors Imp Mk',pv:300},
 ];
-let arts=[],nid=1,saveT=null,curF='all',sugP=null;
-const KS={a:'sbv-arts',c:'sbv-cfg',k:'sbv-key'};
+// Catégories par défaut (modifiables) + métadonnées d'affichage
+const DEF_CATS=[
+  {nom:'Vêtements',icon:'ti-hanger',color:'#185FA5',scats:['Robes','Combinaisons','Pulls']},
+  {nom:'Accessoires',icon:'ti-diamond',color:'#534AB7',scats:['Sacs','Pochettes','Chaussures','Ceintures','Montres']},
+  {nom:'Beauté',icon:'ti-sparkles',color:'#D4537E',scats:['Palettes / maquillage','Coffrets','Parfums']},
+  {nom:'Autres',icon:'ti-dots',color:'#5F5E5A',scats:[]},
+];
+const CAT_ICON={'Vêtements':'ti-hanger','Accessoires':'ti-diamond','Beauté':'ti-sparkles','Autres':'ti-dots'};
+const CAT_COLOR={'Vêtements':'#185FA5','Accessoires':'#534AB7','Beauté':'#D4537E','Autres':'#5F5E5A'};
+function catIcon(n){return CAT_ICON[n]||'ti-tag';}
+function catColor(n){return CAT_COLOR[n]||'#6b7280';}
+
+let arts=[],cats=[],nid=1,saveT=null,curF='all',sugP=null,srchQ='';
+const KS={a:'sbv-arts',c:'sbv-cfg',k:'sbv-key',cat:'sbv-cats'};
+
+// normalisation pour recherche (minuscule + sans accents)
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 
 // ── NAV ──
 function goTab(t){
@@ -364,7 +444,7 @@ function goTab(t){
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
   document.getElementById('pane-'+t).classList.add('active');
   document.getElementById('nb-'+t).classList.add('active');
-  if(t==='stock')render();if(t==='add')initFD();
+  if(t==='stock')render();if(t==='add')initFD();if(t==='cfg')renderCatEditor();
 }
 function goI(t){
   document.querySelectorAll('.itab').forEach(b=>b.classList.remove('active'));
@@ -381,26 +461,89 @@ function setSp(s){
   else if(s==='sv'){t.textContent='Sauvegardé ✓';setTimeout(()=>{p.className='spill';t.textContent='Prêt';},2500);}
   else t.textContent='Prêt';
 }
-function doSave(){setSp('sg');try{localStorage.setItem(KS.a,JSON.stringify(arts));localStorage.setItem(KS.c,JSON.stringify(getCfg()));setSp('sv');}catch(e){setSp('');}}
+function doSave(){setSp('sg');try{localStorage.setItem(KS.a,JSON.stringify(arts));localStorage.setItem(KS.c,JSON.stringify(getCfg()));localStorage.setItem(KS.cat,JSON.stringify(cats));setSp('sv');}catch(e){setSp('');}}
 function sched(){clearTimeout(saveT);saveT=setTimeout(doSave,600);}
 
+// migration douce : complète les articles anciens avec les nouveaux champs
+function migrate(a){
+  const cfg=getCfg();
+  if(a.cat===undefined)a.cat='Autres';
+  if(a.scat===undefined)a.scat=null;
+  if(a.depose===undefined)a.depose=false;
+  if(a.marge===undefined)a.marge=cfg.marge;
+  if(a.vd===undefined)a.vd=false;
+  if(a.dvd===undefined)a.dvd=null;
+  return a;
+}
+
 function loadData(){
-  let ok=false;
-  try{const d=localStorage.getItem(KS.a);if(d){arts=JSON.parse(d);nid=arts.length?Math.max(...arts.map(a=>a.id))+1:1;ok=true;}}catch(e){}
-  if(!ok)initDef();
+  // catégories
+  let catOk=false;
+  try{const d=localStorage.getItem(KS.cat);if(d){cats=JSON.parse(d);if(Array.isArray(cats)&&cats.length)catOk=true;}}catch(e){}
+  if(!catOk)cats=DEF_CATS.map(c=>({nom:c.nom,scats:[...c.scats]}));
+  // config
   try{const d=localStorage.getItem(KS.c);if(d)applyCfg(JSON.parse(d));}catch(e){}
+  // articles
+  let ok=false;
+  try{const d=localStorage.getItem(KS.a);if(d){arts=JSON.parse(d).map(migrate);nid=arts.length?Math.max(...arts.map(a=>a.id))+1:1;ok=true;}}catch(e){}
+  if(!ok)initDef();
   try{const k=localStorage.getItem(KS.k);if(k)document.getElementById('apiK').value=k;}catch(e){}
   render();
 }
-function initDef(){const cfg=getCfg();arts=INIT.map(a=>({id:nid++,ref:a.ref,nom:a.nom,pv:a.pv,ae:null,comm:cfg.comm,type:'import',date:'2026-05-23',vd:false,dvd:null}));sched();}
-function resetAll(){if(!confirm('Supprimer tous les articles et réinitialiser ?'))return;arts=[];nid=1;localStorage.removeItem(KS.a);localStorage.removeItem(KS.c);applyCfg({taux:3.3937,comm:30,marge:30,p1:30,p2:60,p3:90});initDef();setSp('sv');render();}
+function initDef(){const cfg=getCfg();arts=INIT.map(a=>({id:nid++,ref:a.ref,nom:a.nom,pv:a.pv,ae:null,comm:cfg.comm,marge:cfg.marge,cat:'Autres',scat:null,depose:false,type:'import',date:'2026-05-23',vd:false,dvd:null}));sched();}
+function resetAll(){if(!confirm('Supprimer tous les articles et réinitialiser ?'))return;arts=[];nid=1;localStorage.removeItem(KS.a);localStorage.removeItem(KS.c);localStorage.removeItem(KS.cat);cats=DEF_CATS.map(c=>({nom:c.nom,scats:[...c.scats]}));applyCfg({taux:3.3937,comm:30,marge:30,p1:30,p2:60,p3:90});initDef();setSp('sv');render();}
 
 // ── CONFIG ──
 function getCfg(){return{taux:parseFloat(document.getElementById('cfgT').value)||3.3937,comm:parseInt(document.getElementById('cfgC').value)||30,marge:parseInt(document.getElementById('cfgM').value)||30,p1:parseInt(document.getElementById('p1').value)||30,p2:parseInt(document.getElementById('p2').value)||60,p3:parseInt(document.getElementById('p3').value)||90};}
 function applyCfg(c){if(c.taux)document.getElementById('cfgT').value=c.taux;if(c.comm!=null){document.getElementById('cfgC').value=c.comm;document.getElementById('cfgCv').textContent=c.comm+'%';}if(c.marge!=null){document.getElementById('cfgM').value=c.marge;document.getElementById('cfgMv').textContent=c.marge+'%';}if(c.p1)document.getElementById('p1').value=c.p1;if(c.p2)document.getElementById('p2').value=c.p2;if(c.p3)document.getElementById('p3').value=c.p3;}
 function applyAll(){const cfg=getCfg();arts.forEach(a=>a.comm=cfg.comm);render();sched();}
-function initFD(){const cfg=getCfg();syncP('mCI',cfg.comm);syncP('mCS',cfg.comm);syncP('mMI',cfg.marge);syncP('mMS',cfg.marge);calcPrev();}
+function initFD(){const cfg=getCfg();syncP('mCI',cfg.comm);syncP('mCS',cfg.comm);syncP('mMI',cfg.marge);syncP('mMS',cfg.marge);fillCatSelects();calcPrev();}
 function syncP(id,v){const e=document.getElementById(id);if(e)e.value=v;}
+
+// ── CATÉGORIES : selects du formulaire ──
+function fillCatSelects(){
+  ['mCat','impCat'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;const cur=el.value;
+    el.innerHTML=cats.map(c=>`<option value="${esc(c.nom)}">${esc(c.nom)}</option>`).join('');
+    if(cur&&cats.some(c=>c.nom===cur))el.value=cur;
+  });
+  fillScat('mCat','mScat');fillScat('impCat','impScat');
+}
+function fillScat(catId,scatId){
+  const catEl=document.getElementById(catId),scEl=document.getElementById(scatId);if(!catEl||!scEl)return;
+  const c=cats.find(x=>x.nom===catEl.value);const list=c?c.scats:[];
+  scEl.innerHTML='<option value="">—</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')+'<option value="__new__">+ Nouvelle sous-catégorie…</option>';
+}
+function onCatSel(which){
+  if(which==='m')fillScat('mCat','mScat');
+  else if(which==='imp')fillScat('impCat','impScat');
+}
+function handleScatNew(scatId,catId){
+  const scEl=document.getElementById(scatId);if(scEl.value!=='__new__')return;
+  const catEl=document.getElementById(catId);const c=cats.find(x=>x.nom===catEl.value);
+  const name=prompt('Nom de la nouvelle sous-catégorie :');
+  if(name&&name.trim()&&c){const v=name.trim();if(!c.scats.includes(v))c.scats.push(v);sched();fillScat(catId,scatId);scEl.value=v;}
+  else{scEl.value='';}
+}
+
+// ── CATÉGORIES : éditeur dans Config ──
+function renderCatEditor(){
+  const box=document.getElementById('catEditor');if(!box)return;
+  box.innerHTML=cats.map((c,ci)=>{
+    const chips=c.scats.map((s,si)=>`<span class="scat-chip">${esc(s)}<button onclick="delScat(${ci},${si})" aria-label="Supprimer"><i class="ti ti-x" aria-hidden="true"></i></button></span>`).join('');
+    return `<div class="cat-block">
+      <div class="cat-block-hd"><i class="ti ${catIcon(c.nom)}" style="font-size:15px;color:${catColor(c.nom)}" aria-hidden="true"></i><span class="cbn">${esc(c.nom)}</span>
+      <button onclick="renCat(${ci})" style="background:none;border:none;color:#9ca3af;cursor:pointer;font-size:13px" aria-label="Renommer"><i class="ti ti-pencil" aria-hidden="true"></i></button>
+      <button onclick="delCat(${ci})" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:13px" aria-label="Supprimer"><i class="ti ti-trash" aria-hidden="true"></i></button></div>
+      <div>${chips}<button class="mini-add" onclick="addScat(${ci})"><i class="ti ti-plus" style="font-size:11px" aria-hidden="true"></i>Sous-cat.</button></div>
+    </div>`;
+  }).join('');
+}
+function addCatPrompt(){const n=prompt('Nom de la nouvelle catégorie :');if(n&&n.trim()){if(cats.some(c=>c.nom===n.trim()))return alert('Cette catégorie existe déjà.');cats.push({nom:n.trim(),scats:[]});sched();renderCatEditor();fillCatSelects();}}
+function renCat(ci){const old=cats[ci].nom;const n=prompt('Renommer la catégorie :',old);if(n&&n.trim()&&n.trim()!==old){if(cats.some(c=>c.nom===n.trim()))return alert('Ce nom existe déjà.');cats[ci].nom=n.trim();arts.forEach(a=>{if(a.cat===old)a.cat=n.trim();});sched();renderCatEditor();fillCatSelects();render();}}
+function delCat(ci){const c=cats[ci];const used=arts.filter(a=>a.cat===c.nom).length;if(!confirm('Supprimer la catégorie "'+c.nom+'" ?'+(used?' '+used+' article(s) passeront en "Autres".':'')))return;arts.forEach(a=>{if(a.cat===c.nom){a.cat='Autres';a.scat=null;}});cats.splice(ci,1);if(!cats.some(x=>x.nom==='Autres'))cats.push({nom:'Autres',scats:[]});sched();renderCatEditor();fillCatSelects();render();}
+function addScat(ci){const n=prompt('Nouvelle sous-catégorie pour "'+cats[ci].nom+'" :');if(n&&n.trim()){if(!cats[ci].scats.includes(n.trim()))cats[ci].scats.push(n.trim());sched();renderCatEditor();fillCatSelects();}}
+function delScat(ci,si){const s=cats[ci].scats[si];if(!confirm('Supprimer la sous-catégorie "'+s+'" ?'))return;arts.forEach(a=>{if(a.cat===cats[ci].nom&&a.scat===s)a.scat=null;});cats[ci].scats.splice(si,1);sched();renderCatEditor();fillCatSelects();render();}
 
 // ── CALCULS ──
 function calcPrev(){
@@ -417,7 +560,10 @@ function chkMod(){const inp=document.getElementById('mPV'),v=parseFloat(inp.valu
 function applySug(){if(!sugP)return;const inp=document.getElementById('mPV');inp.value=sugP.toFixed(2);inp.dataset.ws='true';inp.classList.remove('mod');document.getElementById('btnSg').style.display='none';updPVI();}
 function updPVI(){const pv=parseFloat(document.getElementById('mPV').value)||0,a=parseFloat(document.getElementById('mA').value)||0,c=parseFloat(document.getElementById('mCI').value)||0,t=parseFloat(document.getElementById('cfgT').value)||3.3937,el=document.getElementById('pvI');if(pv>0&&a>0){const b=pv*(1-c/100)-a*t;el.innerHTML='Bénéfice net : <strong style="color:'+(b>=0?'var(--gr)':'var(--rd)')+'">'+(b>=0?'+':'')+b.toFixed(2)+' DT</strong> · '+(b/pv*100).toFixed(1)+'%';}else el.textContent='';}
 
+// bénéfice exact si achat saisi
 function calcB(pv,ae,c,t){if(!ae||ae<=0)return null;return pv*(1-c/100)-ae*t;}
+// bénéfice futur : exact si achat saisi, sinon estimé via marge par défaut
+function futureB(a,cfg){const b=calcB(a.pv,a.ae,a.comm,cfg.taux);if(b!==null)return{val:b,est:false};return{val:a.pv*(cfg.marge/100),est:true};}
 function getDays(ds){return Math.max(0,Math.floor((new Date()-new Date(ds))/86400000));}
 function depCls(d,c){if(d>=c.p3)return 'dp3';if(d>=c.p2)return 'dp2';if(d>=c.p1)return 'dp1';return 'stk';}
 function depLbl(d,c){if(d>=c.p3)return '🚨 '+d+'j';if(d>=c.p2)return '🔴 '+d+'j';if(d>=c.p1)return '⚠️ '+d+'j';return d+'j';}
@@ -425,41 +571,51 @@ function depLbl(d,c){if(d>=c.p3)return '🚨 '+d+'j';if(d>=c.p2)return '🔴 '+d
 // ── AJOUT MANUEL ──
 function addM(){
   const cfg=getCfg(),nom=document.getElementById('mN').value.trim(),ref=document.getElementById('mR').value.trim(),a=parseFloat(document.getElementById('mA').value),c=parseFloat(document.getElementById('mCI').value)||0,m=parseFloat(document.getElementById('mMI').value)||0,pv=parseFloat(document.getElementById('mPV').value),date=document.getElementById('mD').value;
+  const cat=document.getElementById('mCat').value||'Autres';let scat=document.getElementById('mScat').value;if(scat==='__new__'||scat==='')scat=null;
   const showE=msg=>{const e=document.getElementById('mErr');e.textContent=msg;e.style.display='block';setTimeout(()=>e.style.display='none',3500);};
-  if(!nom)return showE("Nom requis.");if(isNaN(a)||a<=0)return showE("Prix d'achat invalide.");if(isNaN(pv)||pv<=0)return showE('Prix de vente invalide.');if((c+m)>=100)return showE('Commission + Marge ≥ 100%.');if(!date)return showE('Date requise.');
-  arts.push({id:nid++,ref,nom,pv,ae:a,comm:c,type:'manuel',date,vd:false,dvd:null});
+  if(!nom)return showE("Nom requis.");if(isNaN(a)||a<=0)return showE("Prix d'achat requis.");if(isNaN(pv)||pv<=0)return showE('Prix de vente invalide.');if((c+m)>=100)return showE('Commission + Marge ≥ 100%.');if(!date)return showE('Date requise.');
+  arts.push({id:nid++,ref,nom,pv,ae:a,comm:c,marge:m,cat,scat,depose:false,type:'manuel',date,vd:false,dvd:null});
   ['mN','mR','mA','mPV'].forEach(id=>document.getElementById(id).value='');document.getElementById('mPV').dataset.ws='false';document.getElementById('mPV').classList.remove('mod');document.getElementById('mADT').innerHTML='';document.getElementById('pSug').textContent='—';document.getElementById('pSubt').textContent="Saisir le prix d'achat";document.getElementById('pDet').textContent='';document.getElementById('pvI').textContent='';sugP=null;
   const ok=document.getElementById('mOk');ok.style.display='block';setTimeout(()=>ok.style.display='none',2000);render();sched();
 }
 
 // ── STOCK ACTIONS ──
 function togV(id){const art=arts.find(a=>a.id===id);if(!art)return;if(!art.vd){art.vd=true;art.dvd=new Date().toISOString().split('T')[0];}else{if(!confirm('Marquer comme non vendu ?'))return;art.vd=false;art.dvd=null;}render();sched();}
+function togD(id){const art=arts.find(a=>a.id===id);if(!art)return;art.depose=!art.depose;render();sched();}
 function updA(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.ae=isNaN(f)||f<=0?null:f;rcrd(id);sched();}
 function updC(id,v){const art=arts.find(a=>a.id===id);if(!art)return;art.comm=parseInt(v)||0;rcrd(id);sched();}
+function updMrg(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.marge=isNaN(f)?0:f;sched();}
 function editPV(id){document.getElementById('pvd-'+id).style.display='none';document.getElementById('pve-'+id).style.display='flex';const i=document.getElementById('pvi-'+id);i.focus();i.select();}
-function confPV(id){const inp=document.getElementById('pvi-'+id),v=parseFloat(inp.value);if(isNaN(v)||v<=0){inp.style.borderColor='var(--rd)';return;}const art=arts.find(a=>a.id===id);if(!art)return;art.pv=v;document.getElementById('pvv-'+id).textContent=v.toFixed(2)+' DT';canxPV(id);rcrd(id);sched();}
-function canxPV(id){const art=arts.find(a=>a.id===id);if(art)document.getElementById('pvi-'+id).value=art.pv.toFixed(2);document.getElementById('pvd-'+id).style.display='flex';document.getElementById('pve-'+id).style.display='none';}
-function rcrd(id){
-  const art=arts.find(a=>a.id===id),cfg=getCfg();if(!art)return;const card=document.getElementById('c-'+id);if(!card)return;
-  const b=calcB(art.pv,art.ae,art.comm,cfg.taux);
-  const inp=document.getElementById('ai-'+id);if(inp){inp.classList.remove('ok','ko');if(b!==null)inp.classList.add(b>=0?'ok':'ko');}
-  const adt=card.querySelector('.adt');if(adt)adt.textContent=art.ae&&art.ae>0?(art.ae*cfg.taux).toFixed(2)+' DT':'—';
-  const cd=card.querySelector('.cdt');if(cd)cd.textContent=(art.pv*art.comm/100).toFixed(2)+' DT';
-  const bel=card.querySelector('.bdt');
-  if(bel){if(art.vd){if(b===null){bel.textContent='Saisir achat';bel.className='kv2 or bdt';}else{bel.textContent=(b>=0?'+':'')+b.toFixed(2)+' DT';bel.className='kv2 '+(b>=0?'gr':'rd')+' bdt';}}else{if(b===null){bel.textContent='—';bel.className='kv2 gy bdt';}else{bel.textContent='~'+(b>=0?'+':'')+b.toFixed(2)+' DT';bel.className='kv2 '+(b>=0?'gr':'rd')+' bdt';}}}
-  rSum(cfg);
-}
+function confPV(id){const inp=document.getElementById('pvi-'+id),v=parseFloat(inp.value);if(isNaN(v)||v<=0){inp.style.borderColor='var(--rd)';return;}const art=arts.find(a=>a.id===id);if(!art)return;art.pv=v;render();sched();}
+function canxPV(id){render();}
+function rcrd(id){render();}
 function delA(id){if(!confirm('Supprimer cet article ?'))return;arts=arts.filter(a=>a.id!==id);render();sched();}
 function setF(f,btn){curF=f;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function onSearch(v){srchQ=v;document.getElementById('srchClr').style.display=v?'block':'none';render();}
+function clearSearch(){srchQ='';document.getElementById('srch').value='';document.getElementById('srchClr').style.display='none';render();}
 
 // ── SUMMARY ──
+function fmt(n){return (n>=0?'+':'')+n.toFixed(2);}
 function rSum(cfg){
-  let ns=0,nv=0,tb=0,te=0;
-  arts.forEach(a=>{if(a.vd)nv++;else ns++;if(a.ae&&a.ae>0)te+=a.ae;if(a.vd){const b=calcB(a.pv,a.ae,a.comm,cfg.taux);if(b!==null)tb+=b;}});
+  let ns=0,nv=0,tbDT=0,teEUR=0,fDep=0,nDep=0,fNon=0,nNon=0;
+  arts.forEach(a=>{
+    if(a.vd){nv++;const b=calcB(a.pv,a.ae,a.comm,cfg.taux);if(b!==null)tbDT+=b;}
+    else{
+      ns++;const fb=futureB(a,cfg);
+      if(a.depose){fDep+=fb.val;nDep++;}else{fNon+=fb.val;nNon++;}
+    }
+    if(a.ae&&a.ae>0)teEUR+=a.ae;
+  });
   document.getElementById('sS').textContent=ns;
   document.getElementById('sV').textContent=nv;
-  const sb=document.getElementById('sB');sb.textContent=nv?(tb>=0?'+':'')+tb.toFixed(2)+' DT':'—';sb.className='scv '+(tb>=0?'gr':'rd');
-  document.getElementById('sE').textContent=te>0?te.toFixed(2)+' €':'—';
+  const sb=document.getElementById('sB');sb.textContent=nv?fmt(tbDT)+' DT':'—';sb.className='scv '+(tbDT>=0?'gr':'rd');
+  document.getElementById('sBE').textContent=nv?fmt(tbDT/cfg.taux)+' €':'';
+  document.getElementById('sE').textContent=teEUR>0?(teEUR*cfg.taux).toFixed(2)+' DT':'—';
+  document.getElementById('sEE').textContent=teEUR>0?teEUR.toFixed(2)+' €':'';
+  document.getElementById('sFD').textContent=nDep?fmt(fDep)+' DT':'—';
+  document.getElementById('sFDs').textContent=nDep?fmt(fDep/cfg.taux)+' € · '+nDep+' art.':'';
+  document.getElementById('sFN').textContent=nNon?fmt(fNon)+' DT':'—';
+  document.getElementById('sFNs').textContent=nNon?fmt(fNon/cfg.taux)+' € · '+nNon+' art.':'';
 }
 
 // ── RENDER ──
@@ -467,46 +623,107 @@ function render(){
   const cfg=getCfg(),list=document.getElementById('artList');
   if(!arts.length){list.innerHTML='<div class="empty-s"><i class="ti ti-package" aria-hidden="true"></i><p>Stock vide — va dans <strong>Ajouter</strong> pour commencer</p></div>';rSum(cfg);return;}
   let fl=[...arts];
-  if(curF==='stk')fl=arts.filter(a=>!a.vd);else if(curF==='vnd')fl=arts.filter(a=>a.vd);else if(curF==='mq')fl=arts.filter(a=>!a.ae||a.ae<=0);
-  if(!fl.length){list.innerHTML='<div class="empty-s" style="padding:24px"><i class="ti ti-filter-off" style="font-size:36px;display:block;margin-bottom:8px" aria-hidden="true"></i><p>Aucun article dans ce filtre</p></div>';rSum(cfg);return;}
-  list.innerHTML=fl.map(a=>{
-    const b=calcB(a.pv,a.ae,a.comm,cfg.taux),adt=a.ae&&a.ae>0?a.ae*cfg.taux:null,cd=a.pv*a.comm/100;
-    const days=getDays(a.date),dcl=!a.vd?depCls(days,cfg):'',dl=!a.vd?depLbl(days,cfg):days+'j';
-    const bge=a.vd?'<span class="bge vnd">Vendu</span>':'<span class="bge stk">En stock</span>';
-    const tt=a.type==='manuel'?'<span class="tt mn">M</span>':'<span class="tt im">I</span>';
-    let btxt,bcls;if(a.vd){if(b===null){btxt='Saisir achat';bcls='or';}else{btxt=(b>=0?'+':'')+b.toFixed(2)+' DT';bcls=b>=0?'gr':'rd';}}else{if(b===null){btxt='—';bcls='gy';}else{btxt='~'+(b>=0?'+':'')+b.toFixed(2)+' DT';bcls=b>=0?'gr':'rd';}}
-    const icls='ii'+(b!==null&&a.ae&&a.ae>0?(b>=0?' ok':' ko'):'');
-    const so=[0,10,15,20,25,30,35,40,50].map(v=>`<option value="${v}"${v===a.comm?' selected':''}>${v}%</option>`).join('');
-    const vbox=a.vd&&b!==null?`<div class="vbox"><div class="vbl">Bénéfice réalisé · ${a.dvd||'—'}</div><div class="vbr">${b>=0?'+':''}${b.toFixed(2)} DT</div></div>`:'';
-    const arow=a.type==='manuel'&&a.ae?
-      `<span class="il">Achat : <strong>${a.ae.toFixed(2)} € · ${(a.ae*cfg.taux).toFixed(2)} DT</strong></span><span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>`:
-      `<span class="il">Achat :</span><input class="${icls}" id="ai-${a.id}" type="number" min="0" step="0.01" value="${a.ae||''}" placeholder="€" inputmode="decimal" oninput="updA(${a.id},this.value)"><span class="il">€</span><span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>`;
-    return `<div class="ac" id="c-${a.id}">
-      <div class="ac-acc ${a.vd?'vnd':dcl||'stk'}"></div>
-      <div class="ac-body">
-        <div class="ac-top">
-          <div style="flex:1;min-width:0"><div class="ac-nm">${a.nom}${tt}</div><div class="ac-sb">${a.ref?a.ref+' · ':''}${dl}</div></div>
-          ${bge}
-        </div>
-        <div class="kg">
-          <div class="kv"><span class="kl">Prix de vente</span>
-            <div id="pvd-${a.id}" class="pv-row" onclick="editPV(${a.id})"><span class="kv2 bl" id="pvv-${a.id}">${a.pv.toFixed(2)} DT</span><span class="pv-ic"><i class="ti ti-pencil" aria-hidden="true"></i></span></div>
-            <div id="pve-${a.id}" class="pv-wrap" style="display:none"><input class="pv-inp" id="pvi-${a.id}" type="number" min="0" step="0.5" value="${a.pv.toFixed(2)}" onkeydown="if(event.key==='Enter')confPV(${a.id});if(event.key==='Escape')canxPV(${a.id})"><button class="pvc" onclick="confPV(${a.id})" aria-label="Confirmer"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></button><button class="pvx" onclick="canxPV(${a.id})" aria-label="Annuler"><i class="ti ti-x" style="font-size:12px" aria-hidden="true"></i></button></div>
-          </div>
-          <div class="kv"><span class="kl">Commission</span><span class="kv2 cdt">${cd.toFixed(2)} DT</span></div>
-          <div class="kv"><span class="kl">Ton achat DT</span><span class="kv2 adt">${adt?adt.toFixed(2)+' DT':'—'}</span></div>
-          <div class="kv"><span class="kl">${a.vd?'Bénéfice réalisé':'Bénéfice estimé'}</span><span class="kv2 ${bcls} bdt">${btxt}</span></div>
-        </div>
-        ${vbox}
-        <div class="ac-foot">${arow}</div>
-        <div class="ac-acts">
-          <button class="stgl${a.vd?' vnd':''}" onclick="togV(${a.id})">${a.vd?'<i class="ti ti-x" style="font-size:13px" aria-hidden="true"></i> Non vendu':'<i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> Marquer vendu'}</button>
-          <button class="delbtn" onclick="delA(${a.id})" aria-label="Supprimer cet article"><i class="ti ti-trash" aria-hidden="true"></i></button>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
+  if(curF==='stk')fl=fl.filter(a=>!a.vd);else if(curF==='vnd')fl=fl.filter(a=>a.vd);else if(curF==='nd')fl=fl.filter(a=>!a.vd&&!a.depose);
+  if(srchQ){const q=norm(srchQ);fl=fl.filter(a=>norm(a.nom).includes(q)||norm(a.ref).includes(q));}
+  if(!fl.length){list.innerHTML='<div class="empty-s" style="padding:24px"><i class="ti ti-filter-off" style="font-size:36px;display:block;margin-bottom:8px" aria-hidden="true"></i><p>Aucun article pour ce filtre ou cette recherche</p></div>';rSum(cfg);return;}
+  // regroupement par catégorie (ordre de cats, puis catégories inconnues)
+  const order=cats.map(c=>c.nom);
+  const groups={};fl.forEach(a=>{const k=a.cat||'Autres';(groups[k]=groups[k]||[]).push(a);});
+  const keys=Object.keys(groups).sort((x,y)=>{const ix=order.indexOf(x),iy=order.indexOf(y);return (ix<0?99:ix)-(iy<0?99:iy);});
+  let html='';
+  keys.forEach(k=>{
+    const items=groups[k];
+    html+=`<div class="cat-hd"><i class="ti ${catIcon(k)}" style="color:${catColor(k)}" aria-hidden="true"></i><span class="cn">${esc(k)}</span><span class="cc">· ${items.length}</span><span class="cl"></span></div>`;
+    html+=items.map(a=>cardHTML(a,cfg)).join('');
+  });
+  list.innerHTML=html;
   rSum(cfg);
+}
+function cardHTML(a,cfg){
+  const bReal=calcB(a.pv,a.ae,a.comm,cfg.taux);
+  const fb=futureB(a,cfg);
+  const adt=a.ae&&a.ae>0?a.ae*cfg.taux:null,cd=a.pv*a.comm/100;
+  const days=getDays(a.date),dcl=(!a.vd&&!a.depose)?depCls(days,cfg):'',dl=depLbl(days,cfg);
+  const accent=a.vd?'vnd':(a.depose?'dep':(dcl||'stk'));
+  // badges
+  let badges='';
+  if(a.vd)badges='<span class="bge vnd">Vendu</span>';
+  else{badges='<span class="bge stk">En stock</span>'+(a.depose?'<span class="bge dep">Déposé</span>':'<span class="bge ndep">Non déposé</span>');}
+  const tt=a.type==='manuel'?'<span class="tt mn">M</span>':'<span class="tt im">I</span>';
+  const scatTxt=a.scat?esc(a.scat)+' · ':'';
+  // bénéfice affiché
+  let btxt,bcls,estTag='';
+  if(a.vd){if(bReal===null){btxt='—';bcls='gy';}else{btxt=fmt(bReal)+' DT';bcls=bReal>=0?'gr':'rd';}}
+  else{btxt=(fb.est?'~':'')+fmt(fb.val)+' DT';bcls=fb.val>=0?'gr':'rd';if(fb.est)estTag='<span class="tt-est">est.</span>';}
+  // sélecteurs achat / comm / marge
+  const so=[0,10,15,20,25,30,35,40,50].map(v=>`<option value="${v}"${v===a.comm?' selected':''}>${v}%</option>`).join('');
+  const achatRow=a.ae&&a.ae>0?
+    `<span class="il">Achat : <strong>${a.ae.toFixed(2)} €</strong></span>`:
+    `<span class="il">Achat :</span><input class="ii" id="ai-${a.id}" type="number" min="0" step="0.01" value="${a.ae||''}" placeholder="€" inputmode="decimal" oninput="updA(${a.id},this.value)"><span class="il">€</span>`;
+  const foot=`<div class="ac-foot">
+      ${achatRow}
+      <span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>
+      <span class="il">Marge :</span><span class="mrg-w"><input type="number" min="0" max="99" value="${a.marge!=null?a.marge:cfg.marge}" onchange="updMrg(${a.id},this.value)"><span>%</span></span>
+    </div>`;
+  const vbox=a.vd&&bReal!==null?`<div class="vbox"><div class="vbl">Bénéfice réalisé · ${a.dvd||'—'}</div><div class="vbr">${fmt(bReal)} DT</div></div>`:'';
+  // grille des chiffres
+  const achatCell=adt?`<div class="kv"><span class="kl">Prix d'achat</span><span class="kv2">${adt.toFixed(2)} DT</span><span class="kv2-sub">${a.ae.toFixed(2)} €</span></div>`:`<div class="kv"><span class="kl">Prix d'achat</span><span class="kv2 gy">—</span></div>`;
+  const benefLabel=a.vd?'Bénéfice réalisé':'Bénéfice futur';
+  const acts=a.vd?
+    `<button class="stgl vnd" onclick="togV(${a.id})"><i class="ti ti-x" style="font-size:13px" aria-hidden="true"></i> Non vendu</button>`:
+    `<button class="stgl${a.depose?' dep':''}" onclick="togD(${a.id})">${a.depose?'<i class="ti ti-upload-off" style="font-size:13px" aria-hidden="true"></i> Retirer':'<i class="ti ti-upload" style="font-size:13px" aria-hidden="true"></i> Marquer déposé'}</button>
+     <button class="stgl" onclick="togV(${a.id})"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i> Vendu</button>`;
+  return `<div class="ac" id="c-${a.id}">
+    <div class="ac-acc ${accent}"></div>
+    <div class="ac-body">
+      <div class="ac-top">
+        <div style="flex:1;min-width:0"><div class="ac-nm">${esc(a.nom)}${tt}</div><div class="ac-sb">${a.ref?esc(a.ref)+' · ':''}${scatTxt}${dl}</div></div>
+        <div class="bge-col">${badges}</div>
+      </div>
+      <div class="kg">
+        <div class="kv"><span class="kl">Prix de vente</span>
+          <div id="pvd-${a.id}" class="pv-row" onclick="editPV(${a.id})"><span class="kv2 bl">${a.pv.toFixed(2)} DT</span><span class="pv-ic"><i class="ti ti-pencil" aria-hidden="true"></i></span></div>
+          <div id="pve-${a.id}" class="pv-wrap" style="display:none"><input class="pv-inp" id="pvi-${a.id}" type="number" min="0" step="0.5" value="${a.pv.toFixed(2)}" onkeydown="if(event.key==='Enter')confPV(${a.id});if(event.key==='Escape')canxPV(${a.id})"><button class="pvc" onclick="confPV(${a.id})" aria-label="Confirmer"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></button><button class="pvx" onclick="canxPV(${a.id})" aria-label="Annuler"><i class="ti ti-x" style="font-size:12px" aria-hidden="true"></i></button></div>
+        </div>
+        ${achatCell}
+        <div class="kv"><span class="kl">Commission</span><span class="kv2">${cd.toFixed(2)} DT</span></div>
+        <div class="kv"><span class="kl">${benefLabel}</span><span class="kv2 ${bcls}">${btxt}${estTag}</span></div>
+      </div>
+      ${vbox}
+      ${a.vd?'':foot}
+      <div class="ac-acts">${acts}
+        <button class="delbtn" onclick="delA(${a.id})" aria-label="Supprimer cet article"><i class="ti ti-trash" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── EXPORT / IMPORT ──
+function exportData(){
+  const payload={version:2,exportedAt:new Date().toISOString(),arts,cats,cfg:getCfg()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='stock-benefice-'+new Date().toISOString().split('T')[0]+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const m=document.getElementById('ioMsg');m.textContent='Données exportées ✓';m.style.display='block';setTimeout(()=>m.style.display='none',2500);
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const raw=JSON.parse(ev.target.result);
+      let newArts=Array.isArray(raw)?raw:(raw.arts||null);
+      if(!Array.isArray(newArts))throw new Error('Format non reconnu');
+      if(!confirm('Remplacer les '+arts.length+' article(s) actuels par les '+newArts.length+' du fichier ?'))return;
+      arts=newArts.map(migrate);nid=arts.length?Math.max(...arts.map(a=>a.id||0))+1:1;
+      if(raw.cats&&Array.isArray(raw.cats)&&raw.cats.length)cats=raw.cats;
+      if(raw.cfg)applyCfg(raw.cfg);
+      doSave();render();renderCatEditor();
+      const m=document.getElementById('ioMsg');m.textContent=arts.length+' article(s) importés ✓';m.style.display='block';setTimeout(()=>m.style.display='none',3000);
+    }catch(err){alert('Import impossible : '+err.message);}
+    e.target.value='';
+  };
+  r.readAsText(f);
 }
 
 // ── IMAGE IMPORT ──
@@ -523,7 +740,7 @@ async function anaImg(){
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-opus-4-5',max_tokens:2000,messages:[{role:'user',content:[
+      body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:2000,messages:[{role:'user',content:[
         {type:'image',source:{type:'base64',media_type:imgT,data:imgB64}},
         {type:'text',text:'Extrais tous les articles visibles avec leur référence et prix de vente.\nRéponds UNIQUEMENT en JSON valide sans backticks:\n{"articles":[{"ref":"ART-XXXX","nom":"Nom article","prix":99.99}]}\n- prix : nombre décimal en DT\n- ref : référence exacte ou "" si absente\n- inclus TOUS les articles visibles'}
       ]}]})
@@ -531,7 +748,7 @@ async function anaImg(){
     clearInterval(iv);const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'Erreur API');
     const txt=data.content.find(c=>c.type==='text')?.text||'';
     const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
-    extR=(parsed.articles||[]).map((a,i)=>({id:i,ref:a.ref||'',nom:a.nom||'',prix:a.prix}));
+    extR=(parsed.articles||[]).map((a,i)=>({id:i,ref:a.ref||'',nom:a.nom||'',prix:a.prix,achat:null}));
     document.getElementById('extCnt').textContent=extR.length;rfExt();
     document.getElementById('aiLoad').style.display='none';document.getElementById('extSec').style.display='block';
   }catch(err){clearInterval(iv);document.getElementById('aiLoad').style.display='none';document.getElementById('prevSec').style.display='block';alert('Erreur : '+err.message);}
@@ -540,21 +757,35 @@ function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function rfExt(){
   document.getElementById('extBody').innerHTML=extR.map(r=>`<tr>
     <td style="padding:5px 6px;border-bottom:1px solid #e5e7eb"><input value="${esc(r.nom)}" onchange="extR.find(x=>x.id===${r.id}).nom=this.value" placeholder="Nom" style="width:100%;padding:4px 6px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;background:white;color:#111827;outline:none;font-family:var(--font)"></td>
-    <td style="padding:5px 6px;border-bottom:1px solid #e5e7eb"><input type="number" min="0" step="0.01" value="${r.prix??''}" onchange="extR.find(x=>x.id===${r.id}).prix=parseFloat(this.value)||null" placeholder="DT" style="width:65px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;background:white;color:#111827;outline:none;font-family:var(--font)"></td>
+    <td style="padding:5px 6px;border-bottom:1px solid #e5e7eb"><input type="number" min="0" step="0.01" value="${r.prix??''}" onchange="extR.find(x=>x.id===${r.id}).prix=parseFloat(this.value)||null" placeholder="DT" style="width:60px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;background:white;color:#111827;outline:none;font-family:var(--font)"></td>
+    <td style="padding:5px 6px;border-bottom:1px solid #e5e7eb"><input type="number" min="0" step="0.01" value="${r.achat??''}" onchange="extR.find(x=>x.id===${r.id}).achat=parseFloat(this.value)||null" placeholder="€" style="width:55px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;background:white;color:#111827;outline:none;font-family:var(--font)"></td>
     <td style="padding:5px 6px;border-bottom:1px solid #e5e7eb"><button onclick="extR=extR.filter(x=>x.id!==${r.id});rfExt()" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:14px"><i class="ti ti-x" aria-hidden="true"></i></button></td>
   </tr>`).join('');
 }
-function addER(){extR.push({id:Date.now(),ref:'',nom:'',prix:null});rfExt();}
+function addER(){extR.push({id:Date.now(),ref:'',nom:'',prix:null,achat:null});rfExt();}
 function impS(){
-  const cfg=getCfg(),v=extR.filter(r=>r.nom.trim()&&r.prix>0);
-  if(!v.length){const e=document.getElementById('impErr');e.textContent='Aucun article valide (nom + prix requis).';e.style.display='block';setTimeout(()=>e.style.display='none',3000);return;}
+  const cfg=getCfg();
+  const err=document.getElementById('impErr');
+  const v=extR.filter(r=>r.nom.trim()&&r.prix>0);
+  if(!v.length){err.textContent='Aucun article valide (nom + prix requis).';err.style.display='block';setTimeout(()=>err.style.display='none',3000);return;}
+  const missAchat=v.filter(r=>!r.achat||r.achat<=0);
+  if(missAchat.length){err.textContent='Prix d\'achat (€) requis pour '+missAchat.length+' article(s).';err.style.display='block';setTimeout(()=>err.style.display='none',3500);return;}
+  const cat=document.getElementById('impCat').value||'Autres';let scat=document.getElementById('impScat').value;if(scat==='__new__'||scat==='')scat=null;
   const today=new Date().toISOString().split('T')[0];
-  v.forEach(r=>arts.push({id:nid++,ref:r.ref||'',nom:r.nom.trim(),pv:r.prix,ae:null,comm:cfg.comm,type:'import',date:today,vd:false,dvd:null}));
+  v.forEach(r=>arts.push({id:nid++,ref:r.ref||'',nom:r.nom.trim(),pv:r.prix,ae:r.achat,comm:cfg.comm,marge:cfg.marge,cat,scat,depose:false,type:'import',date:today,vd:false,dvd:null}));
   render();sched();rstUp();goTab('stock');
 }
 
+// gestion du choix "+ Nouvelle sous-catégorie" dans les selects
+document.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='mScat')handleScatNew('mScat','mCat');
+  if(e.target&&e.target.id==='impScat')handleScatNew('impScat','impCat');
+});
+
 document.getElementById('mD').value=new Date().toISOString().split('T')[0];
 loadData();
+fillCatSelects();
+renderCatEditor();
 </script>
 </body>
 </html>
