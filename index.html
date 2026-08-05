@@ -33,16 +33,16 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:15px;bac
 .pane.active{display:flex}
 
 /* STOCK */
-.sf{flex-shrink:0;padding:10px 14px 6px;background:#f3f4f6}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.sc{background:white;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.scl{font-size:10px;color:#6b7280;margin-bottom:3px}
-.scv{font-size:20px;font-weight:600;color:#111827}
+.sf{flex-shrink:0;padding:8px 14px 4px;background:#f3f4f6}
+.sg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:5px}
+.sc{background:white;border-radius:10px;padding:6px 8px;box-shadow:0 1px 3px rgba(0,0,0,.06);min-width:0}
+.scl{font-size:8px;color:#6b7280;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scv{font-size:15px;font-weight:600;color:#111827;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scv.bl{color:var(--bl)}.scv.gr{color:var(--gr)}.scv.rd{color:var(--rd)}.scv.or{color:var(--or)}
-.sc-sub{font-size:11px;color:#9ca3af;margin-top:1px}
+.sc-sub{font-size:9px;color:#9ca3af;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stitle{font-size:11px;font-weight:600;color:#374151;display:flex;align-items:center;gap:5px;margin:2px 2px 6px}
 .sc-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
-.searchbar{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid #e5e7eb;border-radius:12px;padding:9px 12px;margin-bottom:8px}
+.searchbar{display:flex;align-items:center;gap:8px;background:white;border:1.5px solid #e5e7eb;border-radius:12px;padding:8px 12px;margin-bottom:6px}
 .searchbar i{font-size:16px;color:#9ca3af}
 .searchbar input{flex:1;border:none;background:transparent;font-size:14px;color:#111827;outline:none;font-family:var(--font)}
 .searchbar .clr{background:none;border:none;color:#9ca3af;cursor:pointer;font-size:15px;padding:0;display:none}
@@ -69,6 +69,10 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:15px;bac
 .ac-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px}
 .ac-nm{font-size:13px;font-weight:600;flex:1;line-height:1.35;color:#111827}
 .ac-sb{font-size:10px;color:#9ca3af;margin-top:2px}
+.cat-edit-trigger{cursor:pointer;display:inline-flex;align-items:center;gap:3px}
+.cat-edit-trigger:active{color:var(--bl)}
+.cat-edit-box{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.cat-sel{padding:4px 6px;border:1.5px solid var(--bl);border-radius:8px;font-size:11px;background:var(--bl-l);color:var(--bl);outline:none;font-family:var(--font);max-width:110px}
 .bge-col{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0}
 .bge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
 .bge.stk{background:var(--bl-l);color:var(--bl)}.bge.vnd{background:var(--gr-l);color:var(--gr)}
@@ -83,6 +87,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);font-size:15px;bac
 .vbox{background:var(--gr-l);border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .vbl{font-size:11px;color:var(--gr);font-weight:500}.vbr{font-size:18px;font-weight:700;color:var(--gr)}
 .ac-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.cm-group{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap}
 .il{font-size:10px;color:#6b7280;white-space:nowrap}
 .mrg-w{display:inline-flex;align-items:center;gap:3px;padding:4px 8px;border:1.5px solid var(--bl);border-radius:10px;background:var(--bl-l)}
 .mrg-w input{width:28px;border:none;background:transparent;color:var(--bl);font-size:12px;font-weight:600;text-align:center;padding:0;outline:none;font-family:var(--font)}
@@ -196,8 +201,8 @@ select.fi{cursor:pointer}
         <div class="sc"><div class="scl">Non déposés</div><div class="scv" id="sND" style="color:var(--gy2)">—</div></div>
         <div class="sc"><div class="scl">Bénéfice réalisé</div><div class="scv" id="sB">—</div><div class="sc-sub" id="sBE"></div></div>
         <div class="sc"><div class="scl">Investi total</div><div class="scv" id="sE">—</div><div class="sc-sub" id="sEE"></div></div>
+        <div class="sc"><div class="scl">Inv. non dép.</div><div class="scv" id="sIND">—</div><div class="sc-sub" id="sINDs"></div></div>
       </div>
-      <div class="sc" style="margin-bottom:8px"><div class="scl"><span class="sc-dot" style="background:#888780"></span> Investi non déposé</div><div class="scv" id="sIND" style="font-size:18px">—</div><div class="sc-sub" id="sINDs"></div></div>
       <div class="searchbar">
         <i class="ti ti-search" aria-hidden="true"></i>
         <input type="text" id="srch" placeholder="Rechercher un article ou une réf…" oninput="onSearch(this.value)" autocomplete="off">
@@ -601,6 +606,23 @@ function addM(){
 // ── STOCK ACTIONS ──
 function togV(id){const art=arts.find(a=>a.id===id);if(!art)return;if(!art.vd){art.vd=true;art.dvd=new Date().toISOString().split('T')[0];}else{if(!confirm('Marquer comme non vendu ?'))return;art.vd=false;art.dvd=null;}render();sched();}
 function togD(id){const art=arts.find(a=>a.id===id);if(!art)return;art.depose=!art.depose;render();sched();}
+// édition catégorie/sous-catégorie sur une carte
+function fillCardScat(id){
+  const catEl=document.getElementById('ecat-'+id),scEl=document.getElementById('escat-'+id);if(!catEl||!scEl)return;
+  const art=arts.find(a=>a.id===id);
+  const c=cats.find(x=>x.nom===catEl.value);const list=c?c.scats:[];
+  const cur=art&&art.cat===catEl.value?art.scat:null;
+  scEl.innerHTML='<option value="">—</option>'+list.map(s=>`<option value="${esc(s)}"${s===cur?' selected':''}>${esc(s)}</option>`).join('')+'<option value="__new__">+ Nouvelle sous-catégorie…</option>';
+}
+function editCat(id){document.getElementById('csb-'+id).style.display='none';document.getElementById('cse-'+id).style.display='flex';fillCardScat(id);}
+function onCardCatSel(id){fillCardScat(id);}
+function confCat(id){
+  const art=arts.find(a=>a.id===id);if(!art)return;
+  const cat=document.getElementById('ecat-'+id).value||'Autres';
+  let scat=document.getElementById('escat-'+id).value;if(scat==='__new__'||scat==='')scat=null;
+  art.cat=cat;art.scat=scat;art._cat=1;render();sched();
+}
+function canxCat(id){document.getElementById('csb-'+id).style.display='block';document.getElementById('cse-'+id).style.display='none';}
 function updA(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.ae=isNaN(f)||f<=0?null:f;rSum(getCfg());sched();}
 function updC(id,v){const art=arts.find(a=>a.id===id);if(!art)return;art.comm=parseInt(v)||0;render();sched();}
 function updMrg(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.marge=isNaN(f)?0:f;sched();}
@@ -658,6 +680,14 @@ function cardHTML(a,cfg){
   const bReal=calcB(a.pv,a.ae,a.comm,cfg.taux);
   const fb=futureB(a,cfg);
   const adt=a.ae&&a.ae>0?a.ae*cfg.taux:null,cd=a.pv*a.comm/100;
+  // marge nette : % = bénéfice net ÷ achat ; valeur = vente − commission (DT + €)
+  let mnCell='';
+  if(adt){
+    const valDT=a.pv-cd;                          // vente − commission
+    const valEUR=valDT/cfg.taux;
+    const mnCls=valDT>=0?'gr':'rd';
+    mnCell=`<div class="kv"><span class="kl">Marge nette</span><span class="kv2 ${mnCls}">${valDT.toFixed(2)} DT</span><span class="kv2-sub">${valEUR.toFixed(2)} €</span></div>`;
+  }
   const days=getDays(a.date),dcl=(!a.vd&&!a.depose)?depCls(days,cfg):'',dl=depLbl(days,cfg);
   const accent=a.vd?'vnd':(a.depose?'dep':(dcl||'stk'));
   // badges
@@ -675,8 +705,10 @@ function cardHTML(a,cfg){
   const achatRow=`<span class="il">Achat :</span><input class="ii${a.ae&&a.ae>0?' ok':''}" id="ai-${a.id}" type="number" min="0" step="0.01" value="${a.ae||''}" placeholder="€" inputmode="decimal" oninput="updA(${a.id},this.value)" onchange="render();sched()"><span class="il">€${adt?' · '+adt.toFixed(2)+' DT':''}</span>`;
   const foot=`<div class="ac-foot">
       ${achatRow}
-      <span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>
-      <span class="il">Marge :</span><span class="mrg-w"><input type="number" min="0" max="99" value="${a.marge!=null?a.marge:cfg.marge}" onchange="updMrg(${a.id},this.value)"><span>%</span></span>
+      <span class="cm-group">
+        <span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>
+        <span class="il">Marge :</span><span class="mrg-w"><input type="number" min="0" max="99" value="${a.marge!=null?a.marge:cfg.marge}" onchange="updMrg(${a.id},this.value)"><span>%</span></span>
+      </span>
     </div>`;
   const vbox=a.vd&&bReal!==null?`<div class="vbox"><div class="vbl">Bénéfice réalisé · ${a.dvd||'—'}</div><div class="vbr">${fmt(bReal)} DT</div></div>`:'';
   // grille des chiffres
@@ -690,7 +722,16 @@ function cardHTML(a,cfg){
     <div class="ac-acc ${accent}"></div>
     <div class="ac-body">
       <div class="ac-top">
-        <div style="flex:1;min-width:0"><div class="ac-nm">${esc(a.nom)}${tt}</div><div class="ac-sb">${a.ref?esc(a.ref)+' · ':''}${scatTxt}${dl}</div></div>
+        <div style="flex:1;min-width:0">
+          <div class="ac-nm">${esc(a.nom)}${tt}</div>
+          <div class="ac-sb cat-edit-trigger" id="csb-${a.id}" onclick="editCat(${a.id})">${a.ref?esc(a.ref)+' · ':''}${scatTxt}${dl} <i class="ti ti-pencil" style="font-size:10px;opacity:.5;vertical-align:middle" aria-hidden="true"></i></div>
+          <div id="cse-${a.id}" class="cat-edit-box" style="display:none">
+            <select class="cat-sel" id="ecat-${a.id}" onchange="onCardCatSel(${a.id})">${cats.map(c=>`<option value="${esc(c.nom)}"${c.nom===(a.cat||'Autres')?' selected':''}>${esc(c.nom)}</option>`).join('')}</select>
+            <select class="cat-sel" id="escat-${a.id}"></select>
+            <button class="pvc" onclick="confCat(${a.id})" aria-label="Valider"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i></button>
+            <button class="pvx" onclick="canxCat(${a.id})" aria-label="Annuler"><i class="ti ti-x" style="font-size:12px" aria-hidden="true"></i></button>
+          </div>
+        </div>
         <div class="bge-col">${badges}</div>
       </div>
       <div class="kg">
@@ -702,6 +743,7 @@ function cardHTML(a,cfg){
         <div class="kv"><span class="kl">Commission</span><span class="kv2">${cd.toFixed(2)} DT</span></div>
         <div class="kv"><span class="kl">${benefLabel}</span><span class="kv2 ${bcls}">${btxt}${estTag}</span></div>
       </div>
+      ${mnCell?`<div class="kg" style="grid-template-columns:1fr">${mnCell}</div>`:''}
       ${vbox}
       ${foot}
       <div class="ac-acts">${acts}
@@ -793,6 +835,15 @@ function impS(){
 document.addEventListener('change',e=>{
   if(e.target&&e.target.id==='mScat')handleScatNew('mScat','mCat');
   if(e.target&&e.target.id==='impScat')handleScatNew('impScat','impCat');
+  if(e.target&&e.target.id&&e.target.id.startsWith('escat-')){
+    if(e.target.value==='__new__'){
+      const id=parseInt(e.target.id.replace('escat-',''));
+      const catEl=document.getElementById('ecat-'+id);const c=cats.find(x=>x.nom===catEl.value);
+      const name=prompt('Nom de la nouvelle sous-catégorie :');
+      if(name&&name.trim()&&c){const v=name.trim();if(!c.scats.includes(v))c.scats.push(v);sched();fillCardScat(id);document.getElementById('escat-'+id).value=v;}
+      else e.target.value='';
+    }
+  }
 });
 
 document.getElementById('mD').value=new Date().toISOString().split('T')[0];
