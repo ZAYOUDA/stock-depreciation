@@ -193,14 +193,11 @@ select.fi{cursor:pointer}
       <div class="sg">
         <div class="sc"><div class="scl">En stock</div><div class="scv bl" id="sS">—</div></div>
         <div class="sc"><div class="scl">Vendus</div><div class="scv gr" id="sV">—</div></div>
+        <div class="sc"><div class="scl">Non déposés</div><div class="scv" id="sND" style="color:var(--gy2)">—</div></div>
         <div class="sc"><div class="scl">Bénéfice réalisé</div><div class="scv" id="sB">—</div><div class="sc-sub" id="sBE"></div></div>
         <div class="sc"><div class="scl">Investi total</div><div class="scv" id="sE">—</div><div class="sc-sub" id="sEE"></div></div>
       </div>
-      <div class="stitle"><i class="ti ti-trending-up" style="font-size:13px;color:var(--bl)" aria-hidden="true"></i>Bénéfice futur potentiel</div>
-      <div class="sg">
-        <div class="sc"><div class="scl"><span class="sc-dot" style="background:#1D9E75"></span> Si déposés vendus</div><div class="scv" id="sFD" style="font-size:18px;color:var(--tq)">—</div><div class="sc-sub" id="sFDs"></div></div>
-        <div class="sc"><div class="scl"><span class="sc-dot" style="background:#888780"></span> Si non déposés vendus</div><div class="scv" id="sFN" style="font-size:18px">—</div><div class="sc-sub" id="sFNs"></div></div>
-      </div>
+      <div class="sc" style="margin-bottom:8px"><div class="scl"><span class="sc-dot" style="background:#888780"></span> Investi non déposé</div><div class="scv" id="sIND" style="font-size:18px">—</div><div class="sc-sub" id="sINDs"></div></div>
       <div class="searchbar">
         <i class="ti ti-search" aria-hidden="true"></i>
         <input type="text" id="srch" placeholder="Rechercher un article ou une réf…" oninput="onSearch(this.value)" autocomplete="off">
@@ -432,6 +429,23 @@ const CAT_COLOR={'Vêtements':'#185FA5','Accessoires':'#534AB7','Beauté':'#D453
 function catIcon(n){return CAT_ICON[n]||'ti-tag';}
 function catColor(n){return CAT_COLOR[n]||'#6b7280';}
 
+// classification automatique d'un nom d'article -> [catégorie, sous-catégorie]
+function classify(nom){
+  const n=String(nom||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/combinaison/.test(n))return['Vêtements','Combinaisons'];
+  if(/\brobe\b|\brobes\b/.test(n))return['Vêtements','Robes'];
+  if(/\bpull\b|pullover|sweat/.test(n))return['Vêtements','Pulls'];
+  if(/\bsac\b|\bsacs\b/.test(n))return['Accessoires','Sacs'];
+  if(/pochette/.test(n))return['Accessoires','Pochettes'];
+  if(/chaussure|basket|escarpin|sandale|botte|mocassin/.test(n))return['Accessoires','Chaussures'];
+  if(/ceinture/.test(n))return['Accessoires','Ceintures'];
+  if(/montre/.test(n))return['Accessoires','Montres'];
+  if(/palette|maquillage|shades|rouge a levre|mascara|fond de teint/.test(n))return['Beauté','Palettes / maquillage'];
+  if(/coffret/.test(n))return['Beauté','Coffrets'];
+  if(/parfum|eau de toilette|eau de parfum/.test(n))return['Beauté','Parfums'];
+  return['Autres',null];
+}
+
 let arts=[],cats=[],nid=1,saveT=null,curF='all',sugP=null,srchQ='';
 const KS={a:'sbv-arts',c:'sbv-cfg',k:'sbv-key',cat:'sbv-cats'};
 
@@ -467,12 +481,17 @@ function sched(){clearTimeout(saveT);saveT=setTimeout(doSave,600);}
 // migration douce : complète les articles anciens avec les nouveaux champs
 function migrate(a){
   const cfg=getCfg();
-  if(a.cat===undefined)a.cat='Autres';
-  if(a.scat===undefined)a.scat=null;
   if(a.depose===undefined)a.depose=false;
   if(a.marge===undefined)a.marge=cfg.marge;
   if(a.vd===undefined)a.vd=false;
   if(a.dvd===undefined)a.dvd=null;
+  // classement auto une seule fois : si jamais catégorisé (pas de marqueur _cat)
+  if(a._cat===undefined){
+    if(a.cat===undefined||a.cat===null){const [c,s]=classify(a.nom);a.cat=c;a.scat=s;}
+    else if(a.cat==='Autres'&&(a.scat===undefined||a.scat===null)){const [c,s]=classify(a.nom);a.cat=c;a.scat=s;}
+    if(a.scat===undefined)a.scat=null;
+    a._cat=1; // marqueur : classement initial fait, on ne reclasse plus
+  }
   return a;
 }
 
@@ -490,7 +509,7 @@ function loadData(){
   try{const k=localStorage.getItem(KS.k);if(k)document.getElementById('apiK').value=k;}catch(e){}
   render();
 }
-function initDef(){const cfg=getCfg();arts=INIT.map(a=>({id:nid++,ref:a.ref,nom:a.nom,pv:a.pv,ae:null,comm:cfg.comm,marge:cfg.marge,cat:'Autres',scat:null,depose:false,type:'import',date:'2026-05-23',vd:false,dvd:null}));sched();}
+function initDef(){const cfg=getCfg();arts=INIT.map(a=>{const [c,s]=classify(a.nom);return{id:nid++,ref:a.ref,nom:a.nom,pv:a.pv,ae:null,comm:cfg.comm,marge:cfg.marge,cat:c,scat:s,depose:false,type:'import',date:'2026-05-23',vd:false,dvd:null};});sched();}
 function resetAll(){if(!confirm('Supprimer tous les articles et réinitialiser ?'))return;arts=[];nid=1;localStorage.removeItem(KS.a);localStorage.removeItem(KS.c);localStorage.removeItem(KS.cat);cats=DEF_CATS.map(c=>({nom:c.nom,scats:[...c.scats]}));applyCfg({taux:3.3937,comm:30,marge:30,p1:30,p2:60,p3:90});initDef();setSp('sv');render();}
 
 // ── CONFIG ──
@@ -582,8 +601,8 @@ function addM(){
 // ── STOCK ACTIONS ──
 function togV(id){const art=arts.find(a=>a.id===id);if(!art)return;if(!art.vd){art.vd=true;art.dvd=new Date().toISOString().split('T')[0];}else{if(!confirm('Marquer comme non vendu ?'))return;art.vd=false;art.dvd=null;}render();sched();}
 function togD(id){const art=arts.find(a=>a.id===id);if(!art)return;art.depose=!art.depose;render();sched();}
-function updA(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.ae=isNaN(f)||f<=0?null:f;rcrd(id);sched();}
-function updC(id,v){const art=arts.find(a=>a.id===id);if(!art)return;art.comm=parseInt(v)||0;rcrd(id);sched();}
+function updA(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.ae=isNaN(f)||f<=0?null:f;rSum(getCfg());sched();}
+function updC(id,v){const art=arts.find(a=>a.id===id);if(!art)return;art.comm=parseInt(v)||0;render();sched();}
 function updMrg(id,v){const art=arts.find(a=>a.id===id);if(!art)return;const f=parseFloat(v);art.marge=isNaN(f)?0:f;sched();}
 function editPV(id){document.getElementById('pvd-'+id).style.display='none';document.getElementById('pve-'+id).style.display='flex';const i=document.getElementById('pvi-'+id);i.focus();i.select();}
 function confPV(id){const inp=document.getElementById('pvi-'+id),v=parseFloat(inp.value);if(isNaN(v)||v<=0){inp.style.borderColor='var(--rd)';return;}const art=arts.find(a=>a.id===id);if(!art)return;art.pv=v;render();sched();}
@@ -597,25 +616,21 @@ function clearSearch(){srchQ='';document.getElementById('srch').value='';documen
 // ── SUMMARY ──
 function fmt(n){return (n>=0?'+':'')+n.toFixed(2);}
 function rSum(cfg){
-  let ns=0,nv=0,tbDT=0,teEUR=0,fDep=0,nDep=0,fNon=0,nNon=0;
+  let ns=0,nv=0,nnd=0,tbDT=0,teEUR=0,indEUR=0;
   arts.forEach(a=>{
     if(a.vd){nv++;const b=calcB(a.pv,a.ae,a.comm,cfg.taux);if(b!==null)tbDT+=b;}
-    else{
-      ns++;const fb=futureB(a,cfg);
-      if(a.depose){fDep+=fb.val;nDep++;}else{fNon+=fb.val;nNon++;}
-    }
+    else{ns++;if(!a.depose){nnd++;if(a.ae&&a.ae>0)indEUR+=a.ae;}}
     if(a.ae&&a.ae>0)teEUR+=a.ae;
   });
   document.getElementById('sS').textContent=ns;
   document.getElementById('sV').textContent=nv;
+  document.getElementById('sND').textContent=nnd;
   const sb=document.getElementById('sB');sb.textContent=nv?fmt(tbDT)+' DT':'—';sb.className='scv '+(tbDT>=0?'gr':'rd');
   document.getElementById('sBE').textContent=nv?fmt(tbDT/cfg.taux)+' €':'';
   document.getElementById('sE').textContent=teEUR>0?(teEUR*cfg.taux).toFixed(2)+' DT':'—';
   document.getElementById('sEE').textContent=teEUR>0?teEUR.toFixed(2)+' €':'';
-  document.getElementById('sFD').textContent=nDep?fmt(fDep)+' DT':'—';
-  document.getElementById('sFDs').textContent=nDep?fmt(fDep/cfg.taux)+' € · '+nDep+' art.':'';
-  document.getElementById('sFN').textContent=nNon?fmt(fNon)+' DT':'—';
-  document.getElementById('sFNs').textContent=nNon?fmt(fNon/cfg.taux)+' € · '+nNon+' art.':'';
+  document.getElementById('sIND').textContent=indEUR>0?(indEUR*cfg.taux).toFixed(2)+' DT':'—';
+  document.getElementById('sINDs').textContent=indEUR>0?indEUR.toFixed(2)+' €':'';
 }
 
 // ── RENDER ──
@@ -657,9 +672,7 @@ function cardHTML(a,cfg){
   else{btxt=(fb.est?'~':'')+fmt(fb.val)+' DT';bcls=fb.val>=0?'gr':'rd';if(fb.est)estTag='<span class="tt-est">est.</span>';}
   // sélecteurs achat / comm / marge
   const so=[0,10,15,20,25,30,35,40,50].map(v=>`<option value="${v}"${v===a.comm?' selected':''}>${v}%</option>`).join('');
-  const achatRow=a.ae&&a.ae>0?
-    `<span class="il">Achat : <strong>${a.ae.toFixed(2)} €</strong></span>`:
-    `<span class="il">Achat :</span><input class="ii" id="ai-${a.id}" type="number" min="0" step="0.01" value="${a.ae||''}" placeholder="€" inputmode="decimal" oninput="updA(${a.id},this.value)"><span class="il">€</span>`;
+  const achatRow=`<span class="il">Achat :</span><input class="ii${a.ae&&a.ae>0?' ok':''}" id="ai-${a.id}" type="number" min="0" step="0.01" value="${a.ae||''}" placeholder="€" inputmode="decimal" oninput="updA(${a.id},this.value)" onchange="render();sched()"><span class="il">€${adt?' · '+adt.toFixed(2)+' DT':''}</span>`;
   const foot=`<div class="ac-foot">
       ${achatRow}
       <span class="il">Comm :</span><select class="cs" onchange="updC(${a.id},this.value)">${so}</select>
@@ -690,7 +703,7 @@ function cardHTML(a,cfg){
         <div class="kv"><span class="kl">${benefLabel}</span><span class="kv2 ${bcls}">${btxt}${estTag}</span></div>
       </div>
       ${vbox}
-      ${a.vd?'':foot}
+      ${foot}
       <div class="ac-acts">${acts}
         <button class="delbtn" onclick="delA(${a.id})" aria-label="Supprimer cet article"><i class="ti ti-trash" aria-hidden="true"></i></button>
       </div>
